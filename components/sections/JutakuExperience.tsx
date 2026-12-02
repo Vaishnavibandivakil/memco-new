@@ -8,7 +8,7 @@ export function JutakuExperience() {
       <div className="jx-stage">
         <div className="jx-image">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/jutaku-experience-art.jpg" alt="Illustrated homes beside a landscaped waterfront" loading="lazy" />
+          <img src="/images/jutaku-experience-centre.jpg" alt="Jutaku Experience Centre building and illuminated tree" loading="lazy" />
         </div>
         <div className="jx-content">
           <h2 id="jutaku-experience-title">
