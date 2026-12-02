@@ -7,6 +7,7 @@ const leaders = [
   { name: "Joshua Rajkumar", role: "CEO, MEMCO", note: "Leads MEMCO, the Bengaluru engineering company behind MEMCO Skyline.", image: "/images/joshua-rajkumar.jpg" },
   { name: "Miriam Rajkumar", role: "Director, MEMCO", note: "Part of the parent company's leadership team as MEMCO expands into real estate.", image: "/images/miriam-rajkumar.jpg" },
   { name: "VPS Raju", role: "Project Director, Real Estate", note: "Leads MEMCO's real estate project work and development direction.", image: "/images/vps-raju.jpg" },
+  { name: "M Jagadish Babu", role: "Chairman, MEMCO", note: "Chairman of MEMCO Associates.", image: "/images/m-jagadish-babu.jpg" },
 ];
 
 const cardStep = (rail: HTMLDivElement) => {
@@ -163,7 +164,7 @@ export function About() {
               )))}
             </div>
           </div>
-          <span className="about-portrait-progress" aria-hidden="true"><span style={{ left: `${progress * 66.667}%` }} /></span>
+          <span className="about-portrait-progress" aria-hidden="true"><span style={{ width: `${100 / leaders.length}%`, left: `${progress * (100 - 100 / leaders.length)}%` }} /></span>
         </div>
       </div>
     </section>

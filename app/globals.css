@@ -645,7 +645,7 @@ html.panel-open .chrome { opacity: 0 !important; pointer-events: none; }
 .about-portrait-card:hover img, .about-portrait-card:focus-visible img { filter: grayscale(0); }
 .about-portrait-card:focus-visible { outline: 3px solid var(--green); outline-offset: -3px; }
 .about-portrait-progress { position: relative; display: block; width: 150px; height: 4px; margin-top: 23px; background: #dedede; }
-.about-portrait-progress span { position: absolute; top: 0; bottom: 0; width: 33.333%; background: #111; }
+.about-portrait-progress span { position: absolute; top: 0; bottom: 0; background: #111; }
 @media (hover: none) { .about-portrait-card.is-active .about-portrait-label { opacity: 1; } .about-portrait-card.is-active img { filter: grayscale(0); } }
 @media (max-width: 900px) { .about-layout { grid-template-columns: 1fr; gap: 50px; } .about-intro h2 { max-width: 14ch; } .about-portraits { justify-self: stretch; max-width: none; } .about-portraits-heading { flex-wrap: wrap; } }
 @media (max-width: 760px) { .about { padding: 76px 20px; } .about-intro h2 { font-size: clamp(38px, 9vw, 52px); } .about-portraits-heading { align-items: flex-start; flex-direction: column; gap: 10px; } .about-portrait-card { flex-basis: min(76%, 350px); } .about-portrait-card.is-active .about-portrait-label { opacity: 1; } .about-portrait-card.is-active img { filter: grayscale(0); } }
