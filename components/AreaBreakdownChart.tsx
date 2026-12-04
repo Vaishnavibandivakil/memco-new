@@ -65,6 +65,7 @@ const petalAnnotations: Plugin<"polarArea"> = {
 
 export function AreaBreakdownChart() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const chartRef = useRef<ChartJS<"polarArea"> | null>(null);
   const [hovered, setHovered] = useState<number | null>(null);
   const [selected, setSelected] = useState<number | null>(null);
   const active = hovered ?? selected;
@@ -72,7 +73,7 @@ export function AreaBreakdownChart() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const chart = new ChartJS(canvas, {
+    const chart = new ChartJS<"polarArea">(canvas, {
       type: "polarArea",
       data: {
         labels: AREAS.map((area) => area.label),
@@ -93,6 +94,7 @@ export function AreaBreakdownChart() {
           borderWidth: 0,
           borderRadius: 20,
           spacing: 8,
+          offset: AREAS.map(() => 0),
           hoverOffset: 0,
         }],
       },
@@ -111,8 +113,22 @@ export function AreaBreakdownChart() {
         onClick: (_, elements) => { if (elements[0]) setSelected(elements[0].index); },
       },
     });
-    return () => chart.destroy();
+    chartRef.current = chart;
+    return () => {
+      chartRef.current = null;
+      chart.destroy();
+    };
   }, []);
+
+  useEffect(() => {
+    const chart = chartRef.current;
+    if (!chart) return;
+    const dataset = chart.data.datasets[0];
+    dataset.offset = AREAS.map((_, index) => index === active ? 16 : 0);
+    dataset.borderColor = AREAS.map((_, index) => index === active ? "#fff" : "transparent");
+    dataset.borderWidth = AREAS.map((_, index) => index === active ? 4 : 0);
+    chart.update();
+  }, [active]);
 
   const select = (index: number) => {
     setSelected(index);
