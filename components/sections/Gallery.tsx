@@ -35,7 +35,7 @@ export function Gallery() {
   const r = ROOMS[i];
   return (
     <div ref={root} className="gl">
-      <Split left="THE FEELING" mid={<span className="lbl">Bedroom <i>·</i> Kitchen <i>·</i> Entry <i>·</i> Bathroom</span>} right="OF HOME" />
+      <Split left="THE FEELING" mid={<span className="lbl">Bedroom <i>·</i> Kitchen <i>·</i> Living <i>·</i> Bathroom</span>} right="OF HOME" />
       <div className="gl-body">
         <div className="gl-pics">
           {ROOMS.map((x, k) => (
