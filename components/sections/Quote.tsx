@@ -3,7 +3,7 @@ import { useRef } from "react";
 import { Split } from "@/components/Split";
 import { AreaBreakdownChart } from "@/components/AreaBreakdownChart";
 import { gsap, useScene } from "@/lib/motion";
-import { INSIGHT_VIDEOS } from "@/lib/insights";
+const MAIN_PROJECT_VIDEO_ID = "zikrpJU3dt0";
 
 /* Lead with the project film, then show the ownership statement and interactive area breakdown. */
 export function Quote() {
@@ -17,11 +17,11 @@ export function Quote() {
     <section ref={root} className="st" data-tone="light">
       <div className="st-wide">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/rooftop-dining.jpg" alt="" loading="lazy" />
+        <img src={`https://i.ytimg.com/vi/${MAIN_PROJECT_VIDEO_ID}/maxresdefault.jpg`} alt="" loading="lazy" />
         <iframe
           className="st-wide-film"
-          src={`https://www.youtube-nocookie.com/embed/${INSIGHT_VIDEOS[0].id}?autoplay=1&mute=1&loop=1&playlist=${INSIGHT_VIDEOS[0].id}&controls=0&disablekb=1&fs=0&playsinline=1&rel=0`}
-          title={`${INSIGHT_VIDEOS[0].title} — background film`}
+          src={`https://www.youtube-nocookie.com/embed/${MAIN_PROJECT_VIDEO_ID}?autoplay=1&mute=1&loop=1&playlist=${MAIN_PROJECT_VIDEO_ID}&controls=0&disablekb=1&fs=0&playsinline=1&rel=0`}
+          title="Trees First, Towers Next — background film"
           allow="autoplay; encrypted-media; picture-in-picture"
           tabIndex={-1}
           aria-hidden="true"
