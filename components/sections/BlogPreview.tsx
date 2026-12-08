@@ -1,24 +1,42 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { BLOG_STORIES } from "@/lib/blog";
 
 export function BlogPreview() {
+  const section = useRef<HTMLElement>(null);
+  const visible = useRef(false);
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    const element = section.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(([entry]) => { visible.current = entry.isIntersecting; }, { threshold: 0.2 });
+    observer.observe(element);
+    const timer = window.setInterval(() => {
+      if (!visible.current || document.hidden || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      setActive((current) => (current + 1) % BLOG_STORIES.length);
+    }, 4500);
+    return () => { observer.disconnect(); window.clearInterval(timer); };
+  }, []);
+
   return (
-    <section id="blog" className="blog-preview" data-tone="light" aria-labelledby="blog-preview-title">
+    <section id="blog" ref={section} className="blog-preview" data-tone="light" aria-labelledby="blog-preview-title">
       <div className="blog-preview-inner">
         <div className="blog-preview-layout">
-          <div className="blog-preview-cards" aria-label="Featured journal topics">
-            {BLOG_STORIES.slice(0, 2).map((story, index) => (
-              <article className={`blog-preview-card blog-preview-card--${index + 1}`} key={story.slug}>
-                <Link href={`/blog/${story.slug}`}>
+          <div className="blog-preview-cards" aria-label="Blog photographs">
+            {BLOG_STORIES.map((story, index) => (
+              <article className="blog-preview-card" data-active={active === index} aria-hidden={active !== index} key={story.slug}>
+                <Link href={`/blog/${story.slug}`} tabIndex={active === index ? 0 : -1} aria-label={`Read ${story.title}`}>
                   <div className="blog-preview-image">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={story.image} alt={story.alt} loading="lazy" />
                   </div>
-                  <p className="blog-preview-card-meta">{String(index + 1).padStart(2, "0")} / {story.category}</p>
-                  <h3>{story.title}</h3>
                 </Link>
               </article>
             ))}
+            <div className="blog-preview-progress" aria-hidden="true"><span style={{ width: `${((active + 1) / BLOG_STORIES.length) * 100}%` }} /></div>
           </div>
           <div className="blog-preview-heading">
             <h2 id="blog-preview-title" className="caps-serif">Blogs</h2>
@@ -28,7 +46,7 @@ export function BlogPreview() {
             <p className="blog-preview-list-label lbl">Five blogs to explore</p>
             <ol className="blog-preview-list">
               {BLOG_STORIES.map((story, index) => (
-                <li key={story.slug}>
+                <li key={story.slug} data-active={active === index}>
                   <span>{String(index + 1).padStart(2, "0")}</span>
                   <Link href={`/blog/${story.slug}`}>{story.title}</Link>
                   <small>{story.category}</small>

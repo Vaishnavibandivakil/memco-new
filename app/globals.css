@@ -1619,20 +1619,20 @@ body:has(.bk-page) .chrome { display: none; }
   .insights-cover-film img, .insights-spread-film-image img, .insights-library-media img { transition: none; }
 }
 
-/* The journal sits directly on the site's paper surface, with two featured photographs. */
+/* The journal sits directly on the site's paper surface, with rotating photographs. */
 .blog-preview { padding: clamp(76px, 7vw, 120px) var(--side); background: var(--paper); color: var(--ink); }
 .blog-preview-inner { width: min(100%, 1440px); margin-inline: auto; }
-.blog-preview-layout { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); grid-template-areas: "cards heading" "cards list"; align-items: start; column-gap: clamp(48px, 6vw, 112px); }
-.blog-preview-cards { grid-area: cards; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; align-self: center; gap: clamp(16px, 2vw, 32px); min-width: 0; }
-.blog-preview-card { min-width: 0; }
-.blog-preview-card--2 { margin-top: clamp(55px, 7vw, 112px); }
-.blog-preview-image { overflow: hidden; aspect-ratio: .76; background: #e5e9e3; }
-.blog-preview-card--2 .blog-preview-image { aspect-ratio: .84; }
+.blog-preview-layout { display: grid; grid-template-columns: minmax(0, .98fr) minmax(0, 1.02fr); grid-template-areas: "heading cards" "list cards"; align-items: start; column-gap: clamp(48px, 6vw, 112px); }
+.blog-preview-cards { grid-area: cards; position: relative; align-self: center; min-width: 0; aspect-ratio: .9; }
+.blog-preview-card { position: absolute; inset: 0 0 12px; opacity: 0; transform: translateX(6%); pointer-events: none; transition: opacity .75s var(--e-out), transform .75s var(--e-out); }
+.blog-preview-card[data-active="true"] { z-index: 1; opacity: 1; transform: translateX(0); pointer-events: auto; }
+.blog-preview-card a, .blog-preview-image { display: block; width: 100%; height: 100%; }
+.blog-preview-image { overflow: hidden; background: #e5e9e3; }
 .blog-preview-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--e-out); }
 .blog-preview-card:hover img { transform: scale(1.04); }
-.blog-preview-card-meta { margin-top: 14px; color: var(--green); font-size: 10px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
-.blog-preview-card h3 { margin-top: 6px; font-size: clamp(16px, 1.3vw, 20px); font-weight: 600; line-height: 1.35; letter-spacing: -.025em; }
 .blog-preview-card a:focus-visible { outline: 2px solid var(--green); outline-offset: 5px; }
+.blog-preview-progress { position: absolute; right: 0; bottom: 0; left: 0; height: 3px; background: #d1d8d0; }
+.blog-preview-progress span { display: block; height: 100%; background: var(--green); transition: width .6s var(--e-out); }
 .blog-preview-heading { grid-area: heading; min-width: 0; }
 .blog-preview-index { grid-area: list; display: flex; flex-direction: column; min-width: 0; }
 .blog-preview-heading h2 { font-size: clamp(42px, 4.8vw, 64px); }
@@ -1640,6 +1640,7 @@ body:has(.bk-page) .chrome { display: none; }
 .blog-preview-list-label { margin-top: clamp(38px, 4.5vw, 68px); color: var(--green); }
 .blog-preview-list { margin-top: 13px; }
 .blog-preview-list li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: baseline; gap: 12px; padding: clamp(10px, 1.1vw, 15px) 0; border-bottom: 1px solid rgba(12,12,12,.2); }
+.blog-preview-list li[data-active="true"] a { color: var(--green); }
 .blog-preview-list li:last-child { border-bottom: 0; }
 .blog-preview-list li > span { color: var(--green); font-size: 12px; font-weight: 650; }
 .blog-preview-list a { font-size: clamp(15px, 1.2vw, 18px); font-weight: 600; line-height: 1.35; transition: color .2s; }
@@ -1697,19 +1698,15 @@ body:has(.blog-article) .chrome { display: none; }
 }
 @media (max-width: 900px) {
   .blog-preview-layout { column-gap: 36px; }
-  .blog-preview-cards { gap: 18px 14px; }
   .blog-preview-list li { grid-template-columns: 25px minmax(0, 1fr); }
   .blog-preview-list small { display: none; }
 }
 @media (max-width: 700px) {
   .blog-preview { padding: 78px var(--side) 90px; }
-  .blog-preview-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "heading" "cards" "list"; }
+  .blog-preview-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "heading" "list" "cards"; }
   .blog-preview-heading h2 { font-size: clamp(42px, 11vw, 52px); }
   .blog-preview-intro { margin-top: 14px; font-size: 13px; }
-  .blog-preview-cards { width: 100%; margin-top: 36px; }
-  .blog-preview-card--2 { margin-top: 42px; }
-  .blog-preview-card-meta { font-size: 8px; }
-  .blog-preview-card h3 { font-size: 12px; }
+  .blog-preview-cards { width: 100%; margin-top: 36px; aspect-ratio: 1.1; }
   .blog-preview-index { margin-top: 44px; }
   .blog-preview-list-label { margin-top: 0; }
   .blog-preview-list { margin-top: 12px; }
@@ -1722,7 +1719,7 @@ body:has(.blog-article) .chrome { display: none; }
   .blog-page-topics { grid-template-columns: 1fr; gap: 22px; margin-top: 54px; }
   .blog-page-topic-copy h2 { font-size: 23px; }
 }
-@media (prefers-reduced-motion: reduce) { .blog-preview-image img, .blog-preview-link { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .blog-preview-card, .blog-preview-image img, .blog-preview-progress span, .blog-preview-link { transition: none; } }
 
 /* Quiet editorial layout for the two Jutaku living pages. */
 .persona-page { min-height: 100svh; background: #fff; color: var(--ink); }
