@@ -15,6 +15,7 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import { Chrome } from "@/components/Chrome";
 import { LifestylePopup } from "@/components/LifestylePopup";
 import { IntroLoader } from "@/components/IntroLoader";
+import { LivingCopy } from "@/components/sections/LivingCopy";
 
 /* The project and Experience Centre films lead the story; the home finder remains available throughout. */
 export default function Home() {
@@ -29,6 +30,7 @@ export default function Home() {
       <SpaceToLive />
       <Concept />
       <Nearby />
+      <LivingCopy />
       <Amenities />
       <Credentials />
       <ChooseHome />

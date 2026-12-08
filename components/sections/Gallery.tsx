@@ -36,6 +36,7 @@ export function Gallery() {
   return (
     <div ref={root} className="gl">
       <Split left="THE FEELING" mid={<span className="lbl">Bedroom <i>·</i> Kitchen <i>·</i> Living <i>·</i> Bathroom</span>} right="OF HOME" />
+      <p className="gl-intro">The everyday spaces that make a home yours. Thoughtfully considered for comfort, function and the way you live.</p>
       <div className="gl-body">
         <div className="gl-pics">
           {ROOMS.map((x, k) => (

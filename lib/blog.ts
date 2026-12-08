@@ -12,8 +12,8 @@ export const BLOG_STORIES: BlogStory[] = [
   {
     slug: "right-sized-living",
     category: "The home",
-    title: "The art of right-sized living",
-    summary: "A private Urban Unit, shaped around everyday routines.",
+    title: "The Space Challenge: Finding Better Ways to Live in Growing Cities",
+    summary: "Rethinking how we use space and what makes a home feel complete.",
     image: "/images/intro/living.webp",
     alt: "Jutaku living room with a warm, open layout",
     paragraphs: [

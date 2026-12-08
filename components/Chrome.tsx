@@ -19,6 +19,7 @@ const LINKS = [
   { label: "About", section: "about" },
   { label: "Blogs", section: "blog" },
   { label: "Insights", section: "insights" },
+  { label: "FAQ", section: "faq" },
 ];
 
 export function Chrome() {

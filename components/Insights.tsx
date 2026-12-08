@@ -58,8 +58,8 @@ export function InsightsPreview() {
         <div className="insights-flow-heading">
           <p className="lbl">Insights / films</p>
           <h2 id="insights-title">More from Jutaku.</h2>
-          <p>Follow the landscape, shared spaces and people behind the project.</p>
-          <Link className="insights-flow-all" href="/insights">View all films</Link>
+          <p>Discover the people, ideas and experiences shaping JUTAKU, from its landscape and shared spaces to the thinking behind the project.</p>
+          <Link className="insights-flow-all" href="/insights">Explore all films</Link>
         </div>
         <ol className="insights-flow-list" aria-label="More Jutaku films">
           {videos.map((video, index) => (

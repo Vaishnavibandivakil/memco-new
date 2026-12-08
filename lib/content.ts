@@ -12,28 +12,32 @@ export const HOTSPOTS = [
 
 export const REASONS = [
   {
-    title: "Two metros. One address.",
+    title: "Connected Living",
+    lead: "Closer to the city. Connected to more.",
     photo: "/images/balcony-exterior.webp",
-    body: `From Jutaku on Manipal County Road, Singasandra and Hosa Road Yellow Line stations are about ${ROUTE[0].distance} and ${ROUTE[1].distance} away. Distances are approximate.`,
-    tag: "Singasandra, South Bengaluru",
+    body: "In a growing city like Bengaluru, where you live can shape how you experience your day. JUTAKU's location connects you to key roads, highways, metro networks and important parts of the city, making everyday commutes and city access more convenient.",
+    tag: `Singasandra Metro ${ROUTE[0].distance} · Hosa Road Metro ${ROUTE[1].distance} (approx.)`,
   },
   {
-    title: "A home of your own. More to share.",
+    title: "A Complete Ecosystem",
+    lead: "More than a home. A world of possibilities.",
     photo: "/images/rooftop-court.jpg",
-    body: "A right-sized private home connects to a planned 50,000 sq ft community ecosystem, with shared rooms for work, hosting and time together.",
-    tag: "The Jutaku concept",
+    body: "A home is also where you work, unwind, stay active, pursue interests and connect with others. JUTAKU brings these experiences together through thoughtfully planned shared lifestyle spaces, creating more possibilities within your everyday environment.",
+    tag: "50,000+ sq. ft. of shared lifestyle spaces",
   },
   {
-    title: "Rooted in this place",
-    photo: "/images/design-trees.webp",
-    body: "The project reports 348 trees surveyed and 115 transplanted from the construction path. Serenity Park is planned across 12,000 sq ft.",
-    tag: "Serenity Park · 12,000 sq ft",
-  },
-  {
-    title: "A smart investment in connected living",
+    title: "Smart Ownership",
+    lead: "Own your space. Experience more.",
     photo: "/images/intro/urban-unit-interior.webp",
-    body: "Urban Units start from ₹68.5 lakhs*. Review the price of your chosen home, including any applicable premiums, and discuss financing options with your lender.",
-    tag: "Pricing & finance · *Terms apply",
+    body: "Urban homes often come with a trade-off between private space, affordability and access to lifestyle experiences. JUTAKU rethinks this equation: own a home of about 500 sq. ft. super built-up area while enjoying access to over 50,000 sq. ft. of planned shared spaces.",
+    tag: "Own 500 sq. ft. · Experience 50,000+ sq. ft.",
+  },
+  {
+    title: "Engineering That Makes It Work",
+    lead: "Thoughtful planning. Systems that work together.",
+    photo: "/images/amenity-lift-lobby.webp",
+    body: "A development of this scale needs engineering, coordination and careful execution behind the scenes. Backed by MEMCO Associates' experience across complex infrastructure and engineering projects, JUTAKU brings together integrated building systems and specialist expertise to support the way the development functions.",
+    tag: "MEMCO's engineering expertise",
   },
 ];
 

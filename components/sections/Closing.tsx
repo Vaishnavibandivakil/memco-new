@@ -1,6 +1,7 @@
 import { InsightsPreview } from "@/components/Insights";
 import { BlogPreview } from "@/components/sections/BlogPreview";
 import { ClosingMotion } from "@/components/ClosingMotion";
+import { Faq } from "@/components/sections/Faq";
 
 export function Closing() {
   return (
@@ -20,6 +21,7 @@ export function Closing() {
       </section>
       <BlogPreview />
       <InsightsPreview />
+      <Faq />
     </>
   );
 }

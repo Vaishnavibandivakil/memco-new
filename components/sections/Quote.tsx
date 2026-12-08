@@ -1,5 +1,7 @@
 "use client";
 import { useRef } from "react";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { Split } from "@/components/Split";
 import { AreaBreakdownChart } from "@/components/AreaBreakdownChart";
 import { gsap, useScene } from "@/lib/motion";
@@ -26,6 +28,10 @@ export function Quote() {
           tabIndex={-1}
           aria-hidden="true"
         />
+      </div>
+      <div className="st-intro">
+        <p>JUTAKU brings together private home ownership and a wider shared lifestyle. With thoughtfully planned spaces for recreation, work, creativity, relaxation and social connection, it reimagines the possibilities of urban living.</p>
+        <Link href="#project">Discover JUTAKU <ArrowUpRight size={18} aria-hidden="true" /></Link>
       </div>
       <Split className="st-split" left="OWN 500 SQ.FT." right="EXPERIENCE 50,000 SQ.FT." />
       <div className="st-grid">
