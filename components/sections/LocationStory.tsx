@@ -39,6 +39,7 @@ export function LocationStory() {
   const [selected, setSelected] = useState<number | null>(null);
   const [route, setRoute] = useState<[number, number][] | null>(null);
   const [roadDistance, setRoadDistance] = useState<number | null>(null);
+  const [travelMinutes, setTravelMinutes] = useState<number | null>(null);
   const [routeLoading, setRouteLoading] = useState(false);
   const [directLine, setDirectLine] = useState(false);
   const selectedPlace = selected === null ? null : NEARBY[selected];
@@ -50,6 +51,7 @@ export function LocationStory() {
     setSelected(null);
     setRoute(null);
     setRoadDistance(null);
+    setTravelMinutes(null);
     setRouteLoading(false);
     setStage(0);
     mapRef.current?.flyTo({ center: STAGES[0].center, zoom: STAGES[0].zoom, duration: 0, essential: true });
@@ -92,6 +94,7 @@ export function LocationStory() {
     routeRequest.current?.abort();
     setSelected(index);
     setRoadDistance(null);
+    setTravelMinutes(null);
     setStage(0);
     const direct: [number, number][] = [[SITE_COORDINATES.lng, SITE_COORDINATES.lat], [place.position[0], place.position[1]]];
     setRoute(direct);
@@ -113,6 +116,8 @@ export function LocationStory() {
         setDirectLine(false);
         const distance = data?.routes?.[0]?.distance;
         if (typeof distance === "number" && Number.isFinite(distance) && distance > 0) setRoadDistance(distance);
+        const duration = data?.routes?.[0]?.duration;
+        if (typeof duration === "number" && Number.isFinite(duration) && duration > 0) setTravelMinutes(Math.max(1, Math.round(duration / 60)));
         fitRoute(road);
       })
       .catch(() => {})
@@ -141,7 +146,6 @@ export function LocationStory() {
               </button>)}
             </div>
           </div>
-          <p className="rc-route-status" aria-live="polite">{selectedPlace ? `${selectedPlace.label} · ${routeLoading ? "Finding road route…" : directLine ? "Road route unavailable" : roadDistance !== null ? `About ${(roadDistance / 1000).toFixed(1)} km by road` : "Route shown on map"}` : ""}</p>
         </div>
         <div className="rc-visual" aria-label={selectedPlace ? `Map showing directions from Jutaku to ${selectedPlace.label}` : "Map zooming from Jutaku to India, followed by a Jutaku project rendering"}>
           {mounted && <div className="rc-map" aria-hidden={!selectedPlace && stage === 4}>
@@ -156,6 +160,13 @@ export function LocationStory() {
             <img src="/images/tower-hero.webp" alt="" loading="lazy" />
             <span>Jutaku · Singasandra</span>
           </div>
+          {selectedPlace && <div className="rc-map-info" aria-live="polite">
+            <strong>{selectedPlace.label}</strong>
+            {routeLoading ? <span>Finding road route…</span> : directLine ? <span>Road route unavailable</span> : roadDistance !== null && travelMinutes !== null ? <>
+              <span>About {(roadDistance / 1000).toFixed(1)} km by road · Avg. {travelMinutes} min drive</span>
+              <small>Estimated travel time; traffic may vary.</small>
+            </> : <span>Route shown on map</span>}
+          </div>}
           {mounted && (stage !== 4 || selectedPlace) && <MapCredit />}
         </div>
       </div>
