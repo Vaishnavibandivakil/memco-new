@@ -17,7 +17,7 @@ export function BlogPreview() {
     const timer = window.setInterval(() => {
       if (!visible.current || document.hidden || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       setActive((current) => (current + 1) % BLOG_STORIES.length);
-    }, 4500);
+    }, 2400);
     return () => { observer.disconnect(); window.clearInterval(timer); };
   }, []);
 
