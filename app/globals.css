@@ -448,7 +448,7 @@ html.js:not(.reduced) [data-rise] { clip-path: inset(100% 0% 0% 0%); }
 /* ── ecosystem: panels merge, the word stays in front ───────── */
 
 /* ── credentials ────────────────────────────────────────────── */
-.cr { position: relative; background: var(--paper); padding: clamp(56px, 7vh, 96px) var(--side) clamp(60px, 8vh, 100px); overflow: hidden; text-align: left; }
+.cr { position: relative; background: var(--paper); padding: clamp(56px, 7vh, 96px) var(--side) clamp(60px, 8vh, 100px); overflow: hidden; text-align: left; scroll-margin-top: 90px; }
 .cr-layout { display: grid; grid-template-columns: minmax(0, 1fr) clamp(140px, 17vw, 230px); column-gap: clamp(20px, 4vw, 72px); align-items: start; width: min(100%, 1420px); margin-inline: auto; }
 .cr-kicker { grid-column: 1 / -1; margin-bottom: clamp(18px, 3vh, 32px); font-size: clamp(16px, 1.45vw, 22px); line-height: 1.4; letter-spacing: .07em; }
 .cr-body { grid-column: 1; display: flex; flex-direction: column; min-width: 0; font-size: clamp(36px, 4.4vw, 76px); line-height: .97; }
@@ -465,12 +465,12 @@ html.js:not(.reduced) [data-rise] { clip-path: inset(100% 0% 0% 0%); }
 .cr-action:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
 @media (max-width: 760px) {
   .cr { padding-block: clamp(52px, 7vh, 76px) clamp(58px, 8vh, 84px); }
-  .cr-layout { grid-template-columns: minmax(0, 1fr) clamp(80px, 22vw, 120px); column-gap: 16px; }
-  .cr-kicker, .cr-body { grid-column: 1 / -1; }
+  .cr-layout { grid-template-columns: minmax(0, 1fr); }
+  .cr-kicker, .cr-body, .cr-fine, .cr-stamp, .cr-actions { grid-column: 1; grid-row: auto; }
   .cr-kicker { margin-bottom: 22px; font-size: clamp(14px, 3.2vw, 18px); }
   .cr-body { font-size: clamp(30px, 6.2vw, 44px); }
-  .cr-fine { grid-column: 1; grid-row: 3; margin-top: 20px; font-size: 11px; }
-  .cr-stamp { grid-column: 2; grid-row: 3; align-self: center; max-width: 120px; }
+  .cr-fine { margin-top: 20px; font-size: 11px; }
+  .cr-stamp { justify-self: start; width: clamp(108px, 30vw, 140px); margin-top: 20px; }
   .cr-actions { gap: 10px; margin-top: 24px; }
 }
 /* ── homes finder ───────────────────────────────────────────── */
