@@ -8,6 +8,8 @@ import { PRICE, PRICE_NOTE } from "@/lib/content";
 export function Credentials() {
   return (
     <section id="pricing" className="cr" data-tone="light">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="cr-deco" src="/images/walking-trails.jpg" alt="" loading="lazy" data-rise />
       <div className="cr-layout">
         <p className="lbl cr-kicker" data-fade>Homes at Jutaku<br /><span className="dim">A private home. Shared possibilities.</span></p>
         <h2 className="cr-body disp">

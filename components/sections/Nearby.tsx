@@ -223,8 +223,8 @@ export function Nearby() {
           {selected ? "Scroll to continue" : "Choose a space to continue"}
         </p>
 
-        <h2 className="nb-marquee disp" aria-label="At the center of life">
-          <span aria-hidden="true">AT THE CENTER OF LIFE&nbsp; · &nbsp;AT THE CENTER OF LIFE&nbsp; · &nbsp;AT THE CENTER OF LIFE</span>
+        <h2 className="nb-marquee disp" aria-label="life built around you.">
+          <span aria-hidden="true">life built around you.&nbsp; · &nbsp;life built around you.&nbsp; · &nbsp;life built around you.</span>
         </h2>
       </div>
 
