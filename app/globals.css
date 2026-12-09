@@ -2051,8 +2051,8 @@ body:has(.blog-article) .chrome { display: none; }
 .faq-contact:hover, .faq-contact:focus-visible { background: var(--green); color: #fff; }
 .faq-contact svg { transition: transform .2s; }
 .faq-contact[aria-expanded="true"] svg { transform: rotate(180deg); }
-.faq-list { border-top: 1px solid #cedbd0; }
 .faq-list li { border-bottom: 1px solid #cedbd0; }
+.faq-list li:last-child { border-bottom: 0; }
 .faq-list summary { display: grid; grid-template-columns: 33px minmax(0, 1fr) 18px; align-items: start; gap: 14px; padding: 23px 0; cursor: pointer; list-style: none; font-size: clamp(16px, 1.2vw, 19px); font-weight: 600; line-height: 1.4; }
 .faq-list summary::-webkit-details-marker { display: none; }
 .faq-number { padding-top: 3px; color: var(--green); font-size: 11px; font-weight: 700; }
