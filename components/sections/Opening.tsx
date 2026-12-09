@@ -1,36 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { Chars } from "@/components/Chars";
 import { gsap, ScrollTrigger, useScene, charsIn, charsOut } from "@/lib/motion";
 import { HOTSPOTS, REASONS } from "@/lib/content";
 import { openHomes } from "@/components/sections/Homes";
-import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
-
-const HERO_SLIDES = [
-  {
-    label: "01 / The project",
-    title: "Own 500 sq. ft. Experience 50,000+ sq. ft.",
-    body: "100X Lifestyle. First-of-its-kind in India.",
-    action: "Explore JUTAKU",
-    href: "#project",
-  },
-  {
-    label: "02 / From the blog",
-    title: "The Space Challenge: Finding Better Ways to Live in Growing Cities",
-    body: "Rethinking how we use space and what makes a home feel complete.",
-    action: "Read the story",
-    href: "/blog/right-sized-living",
-  },
-  {
-    label: "03 / Current offer",
-    title: "Your Home at JUTAKU",
-    body: "Starting from ₹68.5 lakhs.*",
-    note: "*Premium pricing applicable based on floor rise, corner unit, east facing.",
-    action: "Enquire now",
-    href: "/brochure",
-  },
-] as const;
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 /* The landing page opens directly on the existing, scroll-led tower scene. */
 export function Opening() {
@@ -38,20 +12,6 @@ export function Opening() {
   const pointerType = useRef<string | null>(null);
   const [spot, setSpot] = useState<string | null>(null);
   const [spotsOn, setSpotsOn] = useState(false);
-  const [heroSlide, setHeroSlide] = useState(0);
-  const heroSlidesVisible = useRef(false);
-
-  useEffect(() => {
-    const element = root.current?.querySelector(".op-slideshow");
-    if (!element) return;
-    const observer = new IntersectionObserver(([entry]) => { heroSlidesVisible.current = entry.isIntersecting; }, { threshold: 0.3 });
-    observer.observe(element);
-    const timer = window.setInterval(() => {
-      if (!heroSlidesVisible.current || document.hidden || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      setHeroSlide((current) => (current + 1) % HERO_SLIDES.length);
-    }, 6500);
-    return () => { observer.disconnect(); window.clearInterval(timer); };
-  }, []);
 
   useScene(root, () => {
     const q = gsap.utils.selector(root);
@@ -63,8 +23,6 @@ export function Opening() {
     ScrollTrigger.create({ start: () => window.innerHeight * 0.55, end: () => window.innerHeight * 2.15, onToggle: (s) => setSpotsOn(s.isActive) });
 
   });
-
-  const currentSlide = HERO_SLIDES[heroSlide];
 
   return (
     <>
@@ -122,22 +80,6 @@ export function Opening() {
             <span className="caps-serif">100X Lifestyle</span>
             <span className="lbl">Singasandra <i>·</i> South Bengaluru</span>
             <span className="caps-serif">Experience more</span>
-          </div>
-          <div className="op-slideshow" aria-label="JUTAKU highlights">
-            <div className="op-slide" key={heroSlide}>
-              <p className="lbl op-slide-label">{currentSlide.label}</p>
-              <h2>{currentSlide.title}</h2>
-              <p className="op-slide-body">{currentSlide.body}</p>
-              {"note" in currentSlide && <p className="op-slide-note">{currentSlide.note}</p>}
-              <Link href={currentSlide.href} className="op-slide-link">{currentSlide.action} <ArrowUpRight size={17} aria-hidden="true" /></Link>
-            </div>
-            <div className="op-slide-controls" aria-label="Choose a highlight">
-              {HERO_SLIDES.map((slide, index) => (
-                <button key={slide.label} type="button" aria-label={`Show ${slide.label}`} aria-pressed={heroSlide === index} onClick={() => setHeroSlide(index)}>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                </button>
-              ))}
-            </div>
           </div>
         </div>
       </section>

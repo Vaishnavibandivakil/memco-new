@@ -1,5 +1,7 @@
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+"use client";
+
+import { useState } from "react";
+import { ChevronDown } from "lucide-react";
 
 const questions = [
   {
@@ -64,7 +66,13 @@ const questions = [
   },
 ] as const;
 
+const questionOrder = [0, 1, 2, 5, 8, 3, 4, 6, 7, 9, 10, 11, 12, 13, 14] as const;
+const orderedQuestions = questionOrder.map((index) => questions[index]);
+
 export function Faq() {
+  const [expanded, setExpanded] = useState(false);
+  const visibleQuestions = expanded ? orderedQuestions : orderedQuestions.slice(0, 5);
+
   return (
     <section id="faq" className="faq" data-tone="light" aria-labelledby="faq-title">
       <div className="faq-inner">
@@ -72,10 +80,12 @@ export function Faq() {
           <p className="lbl">FAQ / JUTAKU</p>
           <h2 id="faq-title">Questions, answered.</h2>
           <p>Explore the project, its shared spaces and the practical details of choosing a home.</p>
-          <Link href="/brochure" className="faq-contact">Ask us a question <ArrowUpRight size={17} aria-hidden="true" /></Link>
+          <button type="button" className="faq-contact" aria-controls="faq-list" aria-expanded={expanded} onClick={() => setExpanded((current) => !current)}>
+            {expanded ? "Show less" : "Read more"} <ChevronDown size={17} aria-hidden="true" />
+          </button>
         </div>
-        <ol className="faq-list">
-          {questions.map(({ question, answer }, index) => (
+        <ol id="faq-list" className="faq-list">
+          {visibleQuestions.map(({ question, answer }, index) => (
             <li key={question}>
               <details>
                 <summary><span className="faq-number">{String(index + 1).padStart(2, "0")}</span><span>{question}</span><span className="faq-toggle" aria-hidden="true" /></summary>
