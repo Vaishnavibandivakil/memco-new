@@ -6,19 +6,21 @@ const FEATURE_IMAGE = "/images/tower-hero.webp";
 const COLLAGE = [
   { src: "/images/sports-turf.webp", label: "Sports turf" },
   { src: "/images/clubhouse-exterior.webp", label: "Clubhouse exterior" },
-  { src: "/images/collage-restaurant.webp", label: "Restaurant" },
+  { src: "/images/collage-restaurant.webp", label: "Cafeteria" },
   { src: "/images/collage-creative-tech.webp", label: "Creative tech room" },
-  { src: "/images/squash-court.webp", label: "Squash court" },
-  { src: "/images/experience-centre-new.webp", label: "Experience centre" },
-  { src: "/images/collage-barbeque.webp", label: "Rooftop barbeque" },
+  { src: "/images/squash-court.webp", label: "Skyline Sports Deck" },
+  { src: "/images/experience-centre-new.webp", label: "Experience Center" },
+  { src: "/images/collage-barbeque.webp", label: "Rooftop BBQ Lounge" },
 ];
 const FEATURE = { src: FEATURE_IMAGE, label: "MEMCO Skyline tower" };
 const TILE_KEYWORDS: Record<number, string> = {
   0: "100X Lifestyle",
   1: "Shared Spaces",
+  2: "Cafeteria",
   3: "Creative Studios",
-  5: "Community Living",
-  6: "Rooftop Social Spaces",
+  4: "Skyline Sports Deck",
+  5: "Experience Center",
+  6: "Rooftop BBQ Lounge",
 };
 const FEATURE_KEYWORD = "Single & Twin Urban Units";
 type Photo = (typeof COLLAGE)[number];
