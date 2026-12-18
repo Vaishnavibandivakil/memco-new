@@ -25,7 +25,7 @@ export function JutakuExperience() {
         </div>
       </div>
       <section id="interiors" className="jx-arch" data-tone="light" aria-labelledby="interiors-title">
-        <h2 id="interiors-title" className="disp jx-arch-title">The space<br />to <span>live in</span></h2>
+        <h2 id="interiors-title" className="disp jx-arch-title">The space to <span>live in</span></h2>
         <div className="jx-featured-film">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/experience-center-reception.webp" alt="" loading="lazy" />

@@ -2137,10 +2137,13 @@ body:has(.blog-article) .chrome { display: none; }
 .rs-pager b { background: var(--signal); }
 .rs-copies { height: 205px; margin-top: 26px; }
 .rs-copy .rs-lead { font-size: clamp(19px, 1.5vw, 24px); }
+@media (min-width: 761px) {
+  .rs-copies { width: min(1020px, 70vw); }
+}
 
 .jx { --jx-arch-height: clamp(730px, 96svh, 900px); height: calc(100svh + var(--jx-arch-height)); }
 .jx-arch { height: var(--jx-arch-height); padding-top: clamp(90px, 12vh, 125px); }
-.jx-arch-title { font-size: clamp(34px, 4.4vw, 76px); }
+.jx-arch-title { font-size: clamp(34px, 3.8vw, 72px); white-space: nowrap; }
 .jx-featured-film { width: min(850px, 82vw); margin-top: 18px; }
 .gl { padding-top: 0; }
 .gl-cap { font-size: var(--type-subtext); }
@@ -2250,6 +2253,7 @@ body:has(.blog-article) .chrome { display: none; }
 }
 
 @media (max-width: 760px) {
+  .jx-arch-title { white-space: normal; }
   .st-intro { flex-direction: column; align-items: flex-start; width: 100%; padding: 28px var(--side) 75px; }
   .gl-intro { margin-top: 25px; text-align: left; }
   .living-copy { padding-block: 68px 76px; }
