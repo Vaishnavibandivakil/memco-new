@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { Chars } from "@/components/Chars";
-import { gsap, ScrollTrigger, useScene, charsIn, charsOut } from "@/lib/motion";
+import { gsap, ScrollTrigger, useScene, charsIn } from "@/lib/motion";
 import { HOTSPOTS, REASONS } from "@/lib/content";
 import { openHomes } from "@/components/sections/Homes";
 import { HIGHLIGHT_SLIDES, HIGHLIGHT_SLIDE_MS } from "@/components/sections/HomeHighlights";
@@ -119,26 +119,17 @@ export function Opening() {
   );
 }
 
-/* The dome + carousel. Arrows or auto-advance (only while on screen); the heading letters blur out and
-   the next heading's letters surface, the copy rises. */
+/* The dome + carousel. Arrows or auto-advance (only while on screen) reveal the next heading and copy. */
 const SLIDE_MS = 5200;
 
 function Reasons() {
   const root = useRef<HTMLElement>(null);
   const [i, setI] = useState(0);
-  const busy = useRef(false);
   const inView = useRef(false);
   const first = useRef(true);
 
   const go = (dir: 1 | -1) => {
-    if (busy.current || !root.current) return;
-    busy.current = true;
-    const cur = root.current.querySelector(".rs-head.is-on");
-    gsap.to(root.current.querySelectorAll(".rs-copy.is-on > *"), { opacity: 0, y: -12, duration: 0.4, stagger: 0.05 });
-    // functional update: the auto-advance interval holds an old closure
-    const done = () => { setI((c) => (c + dir + REASONS.length) % REASONS.length); busy.current = false; };
-    if (cur) charsOut(cur.querySelectorAll(".ch"), { onComplete: done });
-    else done();
+    setI((current) => (current + dir + REASONS.length) % REASONS.length);
   };
 
   /* new slide → play its letters + copy (slide 0's first showing is played by the page reveal) */
@@ -172,8 +163,6 @@ function Reasons() {
     if (reduced) return;
     const q = gsap.utils.selector(root);
     gsap.fromTo(q(".dome-arc text"), { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1.6, ease: "power3.out", scrollTrigger: { trigger: root.current, start: "top 80%", once: true } });
-    /* the rim type travels along the curve while the dome rises and passes — right to left, like the reel */
-    gsap.fromTo(q(".dome-arc textPath"), { attr: { startOffset: "64%" } }, { attr: { startOffset: "36%" }, ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "top -70%", scrub: 1.2 } });
     gsap.fromTo(q(".rs-line"), { scaleY: 0 }, { scaleY: 1, duration: 1.4, ease: "power3.inOut", scrollTrigger: { trigger: q(".rs-line")[0], start: "top 85%", once: true } });
   });
 
