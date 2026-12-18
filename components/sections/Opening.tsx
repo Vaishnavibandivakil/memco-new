@@ -4,7 +4,7 @@ import { Chars } from "@/components/Chars";
 import { gsap, ScrollTrigger, useScene, charsIn, charsOut } from "@/lib/motion";
 import { HOTSPOTS, REASONS } from "@/lib/content";
 import { openHomes } from "@/components/sections/Homes";
-import { PROJECT_HIGHLIGHT } from "@/components/sections/HomeHighlights";
+import { HIGHLIGHT_SLIDES, HIGHLIGHT_SLIDE_MS } from "@/components/sections/HomeHighlights";
 import Link from "next/link";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -14,6 +14,18 @@ export function Opening() {
   const pointerType = useRef<string | null>(null);
   const [spot, setSpot] = useState<string | null>(null);
   const [spotsOn, setSpotsOn] = useState(false);
+  const [activeHighlight, setActiveHighlight] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      if (!document.hidden && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        setActiveHighlight((current) => (current + 1) % HIGHLIGHT_SLIDES.length);
+      }
+    }, HIGHLIGHT_SLIDE_MS);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const highlight = HIGHLIGHT_SLIDES[activeHighlight];
 
   useScene(root, () => {
     const q = gsap.utils.selector(root);
@@ -68,11 +80,21 @@ export function Opening() {
             <svg viewBox="0 0 100 100" aria-hidden><circle cx="50" cy="50" r="48" /></svg>
             <span className="lbl">View available<br />homes</span>
           </button>
-          <aside className="op-project-card" aria-label="Jutaku project highlight">
-            <p className="lbl">{PROJECT_HIGHLIGHT.label}</p>
-            <h2>{PROJECT_HIGHLIGHT.title}</h2>
-            <p className="op-project-card-body">{PROJECT_HIGHLIGHT.body}</p>
-            <Link href={PROJECT_HIGHLIGHT.href}>{PROJECT_HIGHLIGHT.action} <ArrowUpRight size={17} aria-hidden="true" /></Link>
+          <aside className="op-project-card" aria-label="Jutaku highlights" data-highlight={activeHighlight}>
+            <div className="op-project-card-content" key={highlight.label}>
+              <p className="lbl">{highlight.label}</p>
+              <h2>{highlight.title}</h2>
+              <p className="op-project-card-body">{highlight.body}</p>
+              {"note" in highlight && <p className="op-project-card-note">{highlight.note}</p>}
+              <Link href={highlight.href}>{highlight.action} <ArrowUpRight size={17} aria-hidden="true" /></Link>
+            </div>
+            <div className="op-project-card-controls" role="group" aria-label="Select hero highlight">
+              {HIGHLIGHT_SLIDES.map((item, index) => (
+                <button key={item.label} type="button" aria-label={item.label} aria-pressed={activeHighlight === index} className={activeHighlight === index ? "is-active" : ""} onClick={() => setActiveHighlight(index)}>
+                  <span>{String(index + 1).padStart(2, "0")}</span><i />
+                </button>
+              ))}
+            </div>
           </aside>
         </div>
 

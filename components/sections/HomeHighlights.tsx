@@ -14,7 +14,7 @@ export const PROJECT_HIGHLIGHT = {
   alt: "Jutaku tower and shared spaces at dusk",
 } as const;
 
-const SLIDES = [
+export const HIGHLIGHT_SLIDES = [
   PROJECT_HIGHLIGHT,
   {
     label: "02 / From the blog",
@@ -37,7 +37,7 @@ const SLIDES = [
   },
 ] as const;
 
-const SLIDE_MS = 4500;
+export const HIGHLIGHT_SLIDE_MS = 4500;
 
 export function HomeHighlights() {
   const root = useRef<HTMLElement>(null);
@@ -56,13 +56,13 @@ export function HomeHighlights() {
     if (!visible) return;
     const timer = window.setInterval(() => {
       if (!document.hidden && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        setActive((current) => (current + 1) % SLIDES.length);
+        setActive((current) => (current + 1) % HIGHLIGHT_SLIDES.length);
       }
-    }, SLIDE_MS);
+    }, HIGHLIGHT_SLIDE_MS);
     return () => window.clearInterval(timer);
   }, [active, visible]);
 
-  const slide = SLIDES[active];
+  const slide = HIGHLIGHT_SLIDES[active];
   return (
     <section className="hh" ref={root} data-tone="light" aria-label="Jutaku highlights">
       <div className="hh-inner">
@@ -74,13 +74,13 @@ export function HomeHighlights() {
           <Link className="hh-link" href={slide.href}>{slide.action} <ArrowUpRight size={18} aria-hidden="true" /></Link>
         </div>
         <div className="hh-visual">
-          {SLIDES.map((item, index) => (
+          {HIGHLIGHT_SLIDES.map((item, index) => (
             // eslint-disable-next-line @next/next/no-img-element
             <img key={item.label} src={item.image} alt={active === index ? item.alt : ""} className={active === index ? "is-active" : ""} loading="lazy" aria-hidden={active !== index} />
           ))}
         </div>
         <div className="hh-controls" role="group" aria-label="Select highlight">
-          {SLIDES.map((item, index) => (
+          {HIGHLIGHT_SLIDES.map((item, index) => (
             <button key={item.label} type="button" aria-label={item.label} aria-pressed={active === index} className={active === index ? "is-active" : ""} onClick={() => setActive(index)}>
               <span>{String(index + 1).padStart(2, "0")}</span><i />
             </button>
