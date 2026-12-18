@@ -254,8 +254,8 @@ html.js:not(.reduced) [data-rise] { clip-path: inset(100% 0% 0% 0%); }
 }
 
 /* ── reasons: dome scrolls up over the held photo ───────────── */
-.rs { position: relative; z-index: 3; margin-top: -100vh; color: var(--ink); background: linear-gradient(180deg, transparent 0, transparent 22vw, var(--tint) 22vw); overflow: hidden; }
-.dome { position: absolute; left: -25vw; top: 0; width: 150vw; height: 150vw; border-radius: 50%; background: var(--tint); pointer-events: none; }
+.rs { --rs-glass: rgba(255, 255, 255, .7); position: relative; z-index: 3; margin-top: -100vh; color: var(--ink); overflow: hidden; }
+.dome { position: absolute; left: -25vw; top: 0; width: 150vw; height: 150vw; border-radius: 50%; background: var(--rs-glass); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); pointer-events: none; }
 .dome-arc { position: absolute; top: 0; left: 50%; width: min(120vw, 1800px); height: min(120vw, 1800px); overflow: visible; transform: translateX(-50%); }
 .dome-arc text { font-family: var(--ff-sans); font-weight: 500; font-size: 18px; letter-spacing: 3px; fill: var(--ink); }
 .rs-body { position: relative; padding-top: 13.5vw; display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -950,7 +950,6 @@ html.panel-open .chrome { opacity: 0 !important; pointer-events: none; }
   .op-row .lbl { order: 3; width: 100%; text-align: center; }
   .op-view { display: none; }
   .spots { display: none; }
-  .rs { background: linear-gradient(180deg, transparent 0, transparent 40vw, var(--tint) 40vw); }
   .dome { left: -60vw; width: 220vw; height: 220vw; }
   .rs-body { padding-top: 24vw; }
   .rs-head { font-size: clamp(28px, 7vw, 40px); }
