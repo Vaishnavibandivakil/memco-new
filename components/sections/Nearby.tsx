@@ -74,7 +74,6 @@ export function Nearby() {
     const next = q(".nb-next")[0];
     const shade = q(".nb-shade")[0];
     const gallery = q(".nb-gallery")[0];
-    const keywords = q(".nb-keyword");
     const tiles = q(".nb-tile");
     const hint = q(".nb-canvas-hint")[0];
     const marquee = q(".nb-marquee")[0];
@@ -157,7 +156,6 @@ export function Nearby() {
     const mosaicRects = mobile ? mobileMosaicRects : desktopMosaicRects;
     tiles.forEach((tile, index) => timeline.to(tile, { ...mosaicRects[index], duration: 0.45, ease: "power1.inOut" }, 0));
     timeline.to(feature, { ...mosaicFeatureRect, duration: 0.45, ease: "power1.inOut" }, 0);
-    timeline.to(keywords, { autoAlpha: 0, duration: 0.08, ease: "none" }, 0.38);
     timeline
       .to(hint, { autoAlpha: 1, duration: 0.07, ease: "none" }, 0.44)
       .to(hint, { autoAlpha: 0, duration: 0.08, ease: "none" }, 0.78)

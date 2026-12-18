@@ -738,7 +738,7 @@ html.panel-open .chrome { opacity: 0 !important; pointer-events: none; }
 .nb-collage { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
 .nb-tile { position: absolute; display: block; overflow: hidden; padding: 0; text-align: left; background: #d8d1c4; pointer-events: none; }
 .nb-tile img { width: 100%; height: 100%; max-width: none; object-fit: cover; transition: transform .55s var(--e-out); }
-.nb-keyword { position: absolute; z-index: 1; left: 8px; bottom: 8px; display: block; width: max-content; max-width: calc(100% - 16px); padding: 5px 7px; background: rgba(255, 255, 255, .93); color: var(--green); font-size: clamp(9px, .8vw, 15px); font-weight: 650; line-height: 1.2; letter-spacing: .05em; text-transform: uppercase; pointer-events: none; }
+.nb-keyword { position: absolute; z-index: 1; left: 8px; bottom: 8px; display: block; width: max-content; max-width: calc(100% - 16px); color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 12px rgba(0, 0, 0, .75); font-size: clamp(9px, .8vw, 15px); font-weight: 650; line-height: 1.2; letter-spacing: .05em; text-transform: uppercase; pointer-events: none; }
 .nb[data-canvas-ready="true"] .nb-tile:hover img, .nb[data-canvas-ready="true"] .nb-feature:hover img { transform: scale(1.035); }
 .nb[data-canvas-ready="true"] .nb-tile, .nb[data-canvas-ready="true"] .nb-feature { pointer-events: auto; cursor: pointer; }
 .nb[data-photo-selected="true"][data-canvas-ready="true"] [data-selected-tile="true"]::after { content: ""; position: absolute; z-index: 2; inset: 0; border: 2px solid var(--paper-2); pointer-events: none; }
@@ -872,7 +872,7 @@ html.panel-open .chrome { opacity: 0 !important; pointer-events: none; }
   .nb-tile-6 { left: 2%; top: 73.5%; width: 38%; height: 18.5%; }
   .nb-tile-7 { left: 42%; top: 73.5%; width: 56%; height: 18.5%; }
   .nb-feature { left: 42%; top: 32.5%; width: 56%; height: 18.5%; }
-  .nb-keyword { left: 6px; bottom: 6px; max-width: calc(100% - 12px); padding: 4px 5px; font-size: clamp(9px, 2.2vw, 11px); line-height: 1.15; }
+  .nb-keyword { left: 6px; bottom: 6px; max-width: calc(100% - 12px); font-size: clamp(9px, 2.2vw, 11px); line-height: 1.15; }
   .nb-marquee { font-size: 18vw; }
   .nb-canvas-hint { bottom: 2.5svh; font-size: 8px; }
   .nb-facts { top: 375svh; height: 130svh; }
