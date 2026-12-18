@@ -2349,3 +2349,13 @@ body:has(.blog-article) .chrome { display: none; }
   .gm-side p { font-size: clamp(11px, 3vw, 14px); line-height: 1.4; }
   .gm-view { display: none; }
 }
+
+/* One text gutter across the page; centered editorial scenes keep their own alignment. */
+.st-intro { width: 100%; }
+@media (max-width: 760px) {
+  :root { --side: 20px; }
+  .dp-content,
+  .dp-mobile-detail,
+  .st-grid,
+  .insights-preview { padding-inline: var(--side); }
+}
