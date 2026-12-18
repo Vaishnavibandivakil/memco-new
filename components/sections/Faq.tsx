@@ -6,59 +6,59 @@ import { ChevronDown } from "lucide-react";
 const questions = [
   {
     question: "What is JUTAKU, and what is the concept behind it?",
-    answer: "JUTAKU brings together a private Urban Unit and a wider ecosystem of planned shared spaces for work, recreation, creativity, relaxation and connection. The idea is to own your space while having more ways to live beyond it.",
+    answer: "JUTAKU means ‘house’ or ‘residence’ in Japanese. It is a community-focused urban living development by MEMCO Skyline in Bengaluru. JUTAKU brings together a private Urban Unit and a wider ecosystem of planned shared spaces for work, recreation, creativity, relaxation and connection. The concept is to own your private space while enjoying more ways to live beyond it.",
   },
   {
     question: "Where is JUTAKU located, and how is it connected to the rest of Bengaluru?",
-    answer: "JUTAKU is on Manipal County Road in Singasandra, South Bengaluru, between Begur Road and Hosa Road. Singasandra and Hosa Road Yellow Line stations are approximately 1.4 km and 1.2 km away respectively. Travel times vary with traffic.",
+    answer: "JUTAKU is located on Manipal County Road in Singasandra, South Bengaluru. It is near HSR Layout, Koramangala, Hosur Road, Electronic City, NICE Road and Outer Ring Road. Singasandra Yellow Line station is approximately 1 km away.",
   },
   {
     question: "What types of urban units are available at JUTAKU?",
-    answer: "The project offers Single and Twin Urban Units. A Single Urban Unit is a self-contained private home; a Twin Urban Unit brings together two adjoining, self-contained homes.",
+    answer: "The project offers Single and Twin Urban Units. A Single Urban Unit is a self-contained private home, while a Twin Urban Unit brings together two adjoining, self-contained homes.",
   },
   {
     question: "What is the difference between single and twin urban units?",
-    answer: "A Single Urban Unit has its own entrance, kitchen and bathroom. A Twin Urban Unit comprises two adjoining units, each with its own entrance, kitchen and bathroom. Ask the team for the current plans and availability.",
+    answer: "Single Units are suited to individuals, while Twin Units combine two homes and are suited to larger households.",
   },
   {
     question: "What does the 100X community living concept mean?",
-    answer: "It describes JUTAKU's approach to pairing a private home of about 500 sq. ft. super built-up area with access to more than 50,000 sq. ft. of planned shared lifestyle spaces across the development.",
+    answer: "The 100X Community Living concept at JUTAKU represents a way of living that goes beyond owning a residential unit. It brings together private living spaces and shared lifestyle experiences, with opportunities to work, play, relax, socialise, stay active and connect with a like-minded community.",
   },
   {
     question: "What shared lifestyle spaces are available at JUTAKU?",
-    answer: "The plans include spaces for fitness and sport, a rooftop pool, landscaped areas, hosting kitchens, creator studios, workspaces and places to gather. Availability and operating arrangements will be confirmed as the project develops.",
+    answer: "Shared spaces include pickleball courts, turfs, squash courts, a rooftop swimming pool, multiple mini theatres, a dance room, a jamming room, a community kitchen, a hosting kitchen, pet zones, co-working space, a basketball court and large green areas.",
   },
   {
     question: "What construction methods, materials and building specifications are used at JUTAKU?",
-    answer: "The project plan includes integrated building systems, lift access, fire safety provisions and separate waste sorting. For approved construction specifications, materials and the latest technical details, request the current project documents from the MEMCO Skyline team.",
+    answer: "Specifications include Mivan construction, Fe 500 TMT steel reinforcement, SPC flooring, teakwood door frames, uPVC windows and high-speed Mitsubishi lifts.",
   },
   {
     question: "Who is behind JUTAKU, and what is MEMCO Associates' experience?",
-    answer: "JUTAKU is a MEMCO Skyline project backed by MEMCO Associates. Founded in Bengaluru in 1985, MEMCO works across engineering, infrastructure and technology.",
+    answer: "MEMCO Skyline is part of the MEMCO group. MEMCO Associates Private Limited is a Bengaluru-based engineering, marketing and project-management company founded in 1985. It operates across sectors including rolling stock, defence, space, semiconductors and real estate.",
   },
   {
     question: "What is the starting price of a JUTAKU unit, and what is included in the purchase price?",
-    answer: "Prices start from ₹68.5 lakhs*. The exact price and what it includes depend on the unit and current offer. Premium pricing may apply for floor rise, corner units and east-facing units; request an itemised quotation before booking.",
+    answer: "Prices start at ₹68.5 lakhs*. The exact price and inclusions depend on the unit and current offer. Premium pricing may apply for floor rise, corner units and east-facing units.",
   },
   {
     question: "What taxes and additional charges are involved in purchasing a JUTAKU unit?",
-    answer: "Taxes and additional charges depend on the transaction and the selected unit. Ask the MEMCO Skyline team for a current, itemised cost sheet before making a purchase decision.",
+    answer: "GST, stamp duty, registration charges, sinking fund and maintenance deposit apply at prevailing rates.",
   },
   {
     question: "What ownership rights does a buyer receive, and how is the unit registered?",
-    answer: "The applicable ownership and registration terms are set out in the project and sale documents. Please review those documents with the MEMCO Skyline team for the unit you are considering.",
+    answer: "Buyers receive a registered sale deed confirming their ownership rights.",
   },
   {
     question: "What is the expected construction completion and possession timeline?",
-    answer: "Please ask the MEMCO Skyline team for the current construction and possession schedule for your chosen unit. Confirm the dates against the latest project documents before booking.",
+    answer: "Possession is scheduled for May 31, 2029.",
   },
   {
     question: "Can owners rent out their JUTAKU units? Are short-term rentals or Airbnb permitted?",
-    answer: "Rental rules, including any restrictions on short stays, depend on the governing project documents and community policies. Request the current terms from the MEMCO Skyline team.",
+    answer: "Owners can rent out their units. Short-term rentals and Airbnb stays are subject to society bylaws.",
   },
   {
     question: "Which banks offer home loans for JUTAKU, and what is the minimum down payment?",
-    answer: "Lender availability, loan eligibility and down payment requirements can change. The MEMCO Skyline team can share current financing contacts; confirm terms directly with your chosen lender.",
+    answer: "Major banks offering home loans include ICICI Bank, SBI, Canara Bank and Can Fin Homes. The minimum down payment depends on the lender and the buyer's eligibility.",
   },
   {
     question: "How can I schedule a site visit to the JUTAKU Experience Centre?",

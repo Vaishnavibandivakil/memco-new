@@ -20,7 +20,7 @@ export const INSIGHT_VIDEOS: InsightVideo[] = [
     fallbackImage: "/images/homepage-master.webp",
   },
   {
-    id: "MgZtkpUkwnI",
+    id: "zikrpJU3dt0",
     title: "Giving Trees a New Home",
     category: "The landscape",
     description: "A closer look at MEMCO Skyline's tree transplantation and landscape efforts.",

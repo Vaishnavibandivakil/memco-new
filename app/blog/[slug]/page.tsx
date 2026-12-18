@@ -33,19 +33,30 @@ export default async function StoryPage({ params }: StoryPageProps) {
 
   return (
     <main className="blog-article">
+      <SubpageHeader closeHref="/blog" />
       <div className="blog-article-photo">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={story.image} alt={story.alt} />
         <span className="blog-article-photo-label lbl">MEMCO Skyline · Jutaku</span>
       </div>
       <article className="blog-article-main">
-        <SubpageHeader closeHref="/blog" />
         <div className="blog-article-content">
           <p className="blog-article-category lbl">{String(storyIndex + 1).padStart(2, "0")} / {story.category}</p>
           <h1>{story.title}</h1>
           <p className="blog-article-lede">{story.summary}</p>
           <div className="blog-article-body">
-            {story.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            {story.paragraphs.map((paragraph, index) => (
+              <div className="blog-article-section" key={paragraph}>
+                <p>{paragraph}</p>
+                {story.inlineImages[index] && (
+                  <figure>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={story.inlineImages[index].src} alt={story.inlineImages[index].alt} loading="lazy" />
+                    <figcaption className="lbl">Jutaku / {story.category}</figcaption>
+                  </figure>
+                )}
+              </div>
+            ))}
           </div>
           <nav className="blog-article-navigation" aria-label="Blog navigation">
             <Link href="/blog">All blogs <ArrowUpRight size={16} aria-hidden="true" /></Link>

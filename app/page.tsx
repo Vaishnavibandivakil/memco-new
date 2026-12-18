@@ -16,6 +16,7 @@ import { Chrome } from "@/components/Chrome";
 import { LifestylePopup } from "@/components/LifestylePopup";
 import { IntroLoader } from "@/components/IntroLoader";
 import { LivingCopy } from "@/components/sections/LivingCopy";
+import { HomeHighlights } from "@/components/sections/HomeHighlights";
 
 /* The project and Experience Centre films lead the story; the home finder remains available throughout. */
 export default function Home() {
@@ -25,6 +26,7 @@ export default function Home() {
     <SmoothScroll />
     <main>
       <Opening />
+      <HomeHighlights />
       <Quote />
       <JutakuExperience />
       <SpaceToLive />

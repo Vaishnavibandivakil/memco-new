@@ -8,6 +8,7 @@ const PHOTOS = [
 ].map((name) => `/images/intro/${name}.webp`);
 const FRAMES = [...PHOTOS, "/images/homepage-master.webp"];
 const FRAME_MS = 205;
+const KEYWORDS = ["Private urban units", "Shared spaces", "100X lifestyle", "Community living"];
 
 type Phase = "loading" | "cycling" | "reveal" | "expand" | "leave" | "done";
 
@@ -99,6 +100,7 @@ export function IntroLoader() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img key={frame} className="intro-loader-current" src={FRAMES[frame]} alt="" fetchPriority="high" />
       </div>
+      <span className="intro-loader-keyword" key={Math.min(3, Math.floor(frame / 3))} aria-hidden="true">{KEYWORDS[Math.min(3, Math.floor(frame / 3))]}</span>
       <span className="intro-loader-count" aria-hidden="true">{Math.round(((frame + 1) / FRAMES.length) * 100)}%</span>
       <button className="intro-loader-skip" type="button" onClick={() => skipRef.current()}>Skip intro</button>
     </div>
