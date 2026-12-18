@@ -6,7 +6,6 @@ import { gsap } from "@/lib/motion";
 import { ROOMS } from "@/lib/data";
 
 const MS = 5200;
-const KEYWORDS = ["Urban Units", "", "Single & Twin Units", "Shared Spaces", ""];
 
 /* AIR 00:20–00:24: "A TANGIBLE SENSE ——— OF STATUS", then a large photograph beside a quiet panel with a
    big index number, segment progress bars and the caption. Advances on its own; the bars are the timer. */
@@ -44,7 +43,6 @@ export function Gallery() {
             // eslint-disable-next-line @next/next/no-img-element
             <img key={x.slug} src={x.photo} alt={x.caption} loading="lazy" className={k === i ? "is-on" : ""} />
           ))}
-          {KEYWORDS[i] && <span className="gl-keyword lbl" key={i}>{KEYWORDS[i]}</span>}
         </div>
         <aside className="gl-panel">
           <div className="gl-bars">

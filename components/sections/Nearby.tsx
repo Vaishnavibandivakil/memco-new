@@ -4,15 +4,15 @@ import { gsap, useScene } from "@/lib/motion";
 
 const FEATURE_IMAGE = "/images/tower-hero.webp";
 const COLLAGE = [
-  { src: "/images/sports-turf.webp", label: "Sports turf" },
-  { src: "/images/clubhouse-exterior.webp", label: "Clubhouse exterior" },
+  { src: "/images/sports-turf.webp", label: "Sports turf", keyword: "100X Lifestyle" },
+  { src: "/images/clubhouse-exterior.webp", label: "Clubhouse exterior", keyword: "Shared Spaces" },
   { src: "/images/collage-restaurant.webp", label: "Restaurant" },
   { src: "/images/collage-creative-tech.webp", label: "Creative tech room" },
   { src: "/images/squash-court.webp", label: "Squash court" },
-  { src: "/images/experience-centre-new.webp", label: "Experience centre" },
+  { src: "/images/experience-centre-new.webp", label: "Experience centre", keyword: "Community Living" },
   { src: "/images/collage-barbeque.webp", label: "Rooftop barbeque" },
 ];
-const FEATURE = { src: FEATURE_IMAGE, label: "MEMCO Skyline tower" };
+const FEATURE = { src: FEATURE_IMAGE, label: "MEMCO Skyline tower", keyword: "Single & Twin Urban Units" };
 type Photo = (typeof COLLAGE)[number];
 const FACTS = [
   { value: "4", label: "Metro stations", range: "Within 4 km", note: "Singasandra, Hosa Road, Kudlu Gate and Beratena Agrahara." },
@@ -199,6 +199,7 @@ export function Nearby() {
                 aria-label={`Explore ${photo.label}`} onClick={(event) => selectPhoto(photo, event.currentTarget)}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={photo.src} alt="" loading="lazy" />
+                {"keyword" in photo && <span className="nb-keyword lbl">{photo.keyword}</span>}
               </button>
             ))}
           </div>
@@ -210,6 +211,7 @@ export function Nearby() {
             onClick={(event) => selectPhoto(FEATURE, event.currentTarget)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={FEATURE_IMAGE} alt="" loading="lazy" />
+            <span className="nb-keyword lbl">{FEATURE.keyword}</span>
           </button>
 
           <div className="nb-next" aria-hidden="true">

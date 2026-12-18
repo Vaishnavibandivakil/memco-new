@@ -58,7 +58,7 @@ const questions = [
   },
   {
     question: "Which banks offer home loans for JUTAKU, and what is the minimum down payment?",
-    answer: "Major banks offering home loans include ICICI Bank, SBI, Canara Bank and Can Fin Homes. The minimum down payment depends on the lender and the buyer's eligibility.",
+    answer: "Major banks offering home loans include ICICI Bank, SBI, Canara Bank and Can Fin Homes.",
   },
   {
     question: "How can I schedule a site visit to the JUTAKU Experience Centre?",
