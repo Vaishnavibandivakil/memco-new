@@ -256,8 +256,8 @@ html.js:not(.reduced) [data-rise] { clip-path: inset(100% 0% 0% 0%); }
 /* ── reasons: dome scrolls up over the held photo ───────────── */
 .rs { position: relative; z-index: 3; margin-top: -100vh; color: var(--ink); background: linear-gradient(180deg, transparent 0, transparent 22vw, var(--tint) 22vw); overflow: hidden; }
 .dome { position: absolute; left: -25vw; top: 0; width: 150vw; height: 150vw; border-radius: 50%; background: var(--tint); pointer-events: none; }
-.dome-arc { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.dome-arc text { font-family: var(--ff-sans); font-weight: 600; font-size: 25px; letter-spacing: 5px; fill: var(--ink); }
+.dome-arc { position: absolute; top: 0; left: 50%; width: min(120vw, 1800px); height: min(120vw, 1800px); overflow: visible; transform: translateX(-50%); }
+.dome-arc text { font-family: var(--ff-sans); font-weight: 500; font-size: 18px; letter-spacing: 3px; fill: var(--ink); }
 .rs-body { position: relative; padding-top: 13.5vw; display: flex; flex-direction: column; align-items: center; text-align: center; }
 /* equal side columns so the mark sits exactly on the centre line */
 .rs-emblem { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: clamp(14px, 2vw, 28px); width: min(620px, calc(100% - 32px)); }
@@ -2128,14 +2128,17 @@ body:has(.blog-article) .chrome { display: none; }
 .hh-controls i { display: block; flex: 1; height: 2px; background: #d0d7d0; }
 .hh-controls button.is-active i { background: var(--green); }
 
-.rs-body { padding-top: clamp(118px, 12vw, 190px); }
-.rs-line { height: clamp(36px, 5vh, 56px); margin: clamp(18px, 2.5vh, 28px) auto; }
-.rs-stage { padding-top: clamp(24px, 3vh, 44px); padding-bottom: clamp(44px, 6vh, 82px); }
-.rs-heads { height: clamp(86px, 7vw, 120px); }
-.rs-head { font-size: clamp(34px, 4.1vw, 72px); }
-.rs-pager { margin-top: 12px; }
+.rs-body { padding-top: clamp(160px, 15vw, 230px); }
+.rs-emblem { width: min(580px, calc(100% - 32px)); }
+.rs-line { height: clamp(36px, 4vh, 46px); margin: clamp(22px, 2.5vh, 28px) auto; }
+.rs-kicker { font-size: clamp(20px, 1.8vw, 29px); }
+.rs-kicker .dim { font-size: clamp(17px, 1.35vw, 22px); }
+.rs-stage { padding-top: clamp(32px, 3.5vh, 42px); padding-bottom: clamp(48px, 7vh, 80px); }
+.rs-heads { height: clamp(84px, 6vw, 110px); }
+.rs-head { max-width: 24ch; font-size: clamp(36px, 3.5vw, 60px); }
+.rs-pager { margin-top: 20px; }
 .rs-pager b { background: var(--signal); }
-.rs-copies { height: 205px; margin-top: 18px; }
+.rs-copies { height: 205px; margin-top: 26px; }
 .rs-copy .rs-lead { font-size: clamp(19px, 1.5vw, 24px); }
 
 .jx { --jx-arch-height: clamp(730px, 96svh, 900px); height: calc(100svh + var(--jx-arch-height)); }
@@ -2210,6 +2213,7 @@ body:has(.blog-article) .chrome { display: none; }
   .hh-link { margin-top: 22px; }
   .hh-controls button { min-width: 0; flex: 1; }
   .rs-body { padding-top: 24vw; }
+  .dome-arc { width: 100vw; height: 100vw; }
   .rs-emblem { gap: 10px; width: min(380px, calc(100% - 28px)); }
   .rs-emblem .lbl { font-size: clamp(11px, 3vw, 14px); letter-spacing: .05em; }
   .rs-emblem .mark { width: 52px; height: 32px; background-size: auto 32px; }
