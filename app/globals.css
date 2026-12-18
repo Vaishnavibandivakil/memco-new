@@ -2110,7 +2110,7 @@ body:has(.blog-article) .chrome { display: none; }
 .hh-controls i { display: block; flex: 1; height: 2px; background: #d0d7d0; }
 .hh-controls button.is-active i { background: var(--green); }
 
-.rs-body { padding-top: clamp(85px, 10vw, 150px); }
+.rs-body { padding-top: clamp(118px, 12vw, 190px); }
 .rs-line { height: clamp(36px, 5vh, 56px); margin: clamp(18px, 2.5vh, 28px) auto; }
 .rs-stage { padding-top: clamp(24px, 3vh, 44px); padding-bottom: clamp(44px, 6vh, 82px); }
 .rs-heads { height: clamp(86px, 7vw, 120px); }
@@ -2191,7 +2191,7 @@ body:has(.blog-article) .chrome { display: none; }
   .hh-description { margin-top: 14px; font-size: 16px; }
   .hh-link { margin-top: 22px; }
   .hh-controls button { min-width: 0; flex: 1; }
-  .rs-body { padding-top: 21vw; }
+  .rs-body { padding-top: 24vw; }
   .rs-emblem { gap: 10px; width: min(380px, calc(100% - 28px)); }
   .rs-emblem .lbl { font-size: clamp(11px, 3vw, 14px); letter-spacing: .05em; }
   .rs-emblem .mark { width: 52px; height: 32px; background-size: auto 32px; }
