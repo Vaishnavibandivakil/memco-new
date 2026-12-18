@@ -13,14 +13,14 @@ const COLLAGE = [
   { src: "/images/collage-barbeque.webp", label: "Rooftop barbeque" },
 ];
 const FEATURE = { src: FEATURE_IMAGE, label: "MEMCO Skyline tower" };
-const KEYWORDS = [
-  { text: "100X Lifestyle", position: "lifestyle", tile: 0 },
-  { text: "Shared Spaces", position: "shared", tile: 1 },
-  { text: "Single & Twin Urban Units", position: "urban", tile: "feature" },
-  { text: "Community Living", position: "community", tile: 5 },
-  { text: "Creative Studios", position: "creative", tile: 3 },
-  { text: "Rooftop Social Spaces", position: "rooftop", tile: 6 },
-] as const;
+const TILE_KEYWORDS: Record<number, string> = {
+  0: "100X Lifestyle",
+  1: "Shared Spaces",
+  3: "Creative Studios",
+  5: "Community Living",
+  6: "Rooftop Social Spaces",
+};
+const FEATURE_KEYWORD = "Single & Twin Urban Units";
 type Photo = (typeof COLLAGE)[number];
 const FACTS = [
   { value: "4", label: "Metro stations", range: "Within 4 km", note: "Singasandra, Hosa Road, Kudlu Gate and Beratena Agrahara." },
@@ -74,7 +74,7 @@ export function Nearby() {
     const next = q(".nb-next")[0];
     const shade = q(".nb-shade")[0];
     const gallery = q(".nb-gallery")[0];
-    const keywords = q(".nb-keyword") as HTMLElement[];
+    const keywords = q(".nb-keyword");
     const tiles = q(".nb-tile");
     const hint = q(".nb-canvas-hint")[0];
     const marquee = q(".nb-marquee")[0];
@@ -130,57 +130,6 @@ export function Nearby() {
     gsap.set(hint, { autoAlpha: 0 });
     gsap.set(marquee, { yPercent: -50, xPercent: -4, autoAlpha: 0 });
 
-    // Keep each caption on the white canvas beside its photo while there is room.
-    // The completed mosaic has no white margins, so captions leave at that point.
-    const positionKeywords = (time: number) => {
-      const canvas = (gallery as HTMLElement).getBoundingClientRect();
-      const imageRects = ([...tiles, feature] as HTMLElement[]).map((tile) => tile.getBoundingClientRect());
-      const occupied: { left: number; top: number; right: number; bottom: number }[] = [];
-      const gap = mobile ? 1 : Math.max(8, Math.min(16, canvas.width * 0.01));
-      const pad = mobile ? 0 : 5;
-
-      keywords.forEach((caption, index) => {
-        if (time >= 0.45) {
-          caption.style.opacity = "0";
-          return;
-        }
-        const source = KEYWORDS[index].tile === "feature"
-          ? (feature as HTMLElement)
-          : (tiles[KEYWORDS[index].tile] as HTMLElement);
-        const photo = source.getBoundingClientRect();
-        const { width, height } = caption.getBoundingClientRect();
-        const bottom = photo.bottom - height;
-        const candidates = mobile
-          ? [
-              { left: photo.left, top: photo.bottom + gap },
-              { left: photo.right + gap, top: bottom },
-              { left: photo.left, top: photo.top - height - gap },
-              { left: photo.left - width - gap, top: bottom },
-            ]
-          : [
-              { left: photo.right + gap, top: bottom },
-              { left: photo.left - width - gap, top: bottom },
-              { left: photo.left, top: photo.bottom + gap },
-              { left: photo.left, top: photo.top - height - gap },
-            ];
-        const spot = candidates.find(({ left, top }) => {
-          const rect = { left, top, right: left + width, bottom: top + height };
-          if (rect.left < canvas.left + pad || rect.top < canvas.top + pad ||
-              rect.right > canvas.right - pad || rect.bottom > canvas.bottom - pad) return false;
-          return [...imageRects, ...occupied].every((other) =>
-            rect.right + pad <= other.left || rect.left - pad >= other.right ||
-            rect.bottom + pad <= other.top || rect.top - pad >= other.bottom,
-          );
-        });
-        caption.style.opacity = spot ? "1" : "0";
-        if (spot) {
-          caption.style.left = `${spot.left - canvas.left}px`;
-          caption.style.top = `${spot.top - canvas.top}px`;
-          occupied.push({ left: spot.left, top: spot.top, right: spot.left + width, bottom: spot.top + height });
-        }
-      });
-    };
-
     const timeline = gsap.timeline({
       onUpdate: () => {
         if (!root.current) return;
@@ -193,7 +142,6 @@ export function Nearby() {
         root.current.dataset.overlayActive = timeline.time() >= 0.86 ? "true" : "false";
         (gallery as HTMLElement).inert = !canvasReady;
         root.current.dataset.tone = progress < 0.66 ? "light" : "dark";
-        positionKeywords(timeline.time());
       },
       scrollTrigger: {
         trigger: root.current,
@@ -209,6 +157,7 @@ export function Nearby() {
     const mosaicRects = mobile ? mobileMosaicRects : desktopMosaicRects;
     tiles.forEach((tile, index) => timeline.to(tile, { ...mosaicRects[index], duration: 0.45, ease: "power1.inOut" }, 0));
     timeline.to(feature, { ...mosaicFeatureRect, duration: 0.45, ease: "power1.inOut" }, 0);
+    timeline.to(keywords, { autoAlpha: 0, duration: 0.08, ease: "none" }, 0.38);
     timeline
       .to(hint, { autoAlpha: 1, duration: 0.07, ease: "none" }, 0.44)
       .to(hint, { autoAlpha: 0, duration: 0.08, ease: "none" }, 0.78)
@@ -218,8 +167,6 @@ export function Nearby() {
       .to(marquee, { autoAlpha: 1, duration: 0.05, ease: "none" }, 1.25)
       .to(marquee, { xPercent: -65, duration: 0.74, ease: "none" }, 1.25)
       .to(shade, { opacity: 1, duration: 0.36, ease: "none" }, 1.25);
-    positionKeywords(0);
-
     q(".nb-fact").forEach((card) => {
       gsap.fromTo(card,
         { opacity: 0.35, y: 16 },
@@ -261,6 +208,7 @@ export function Nearby() {
                 aria-label={`Explore ${photo.label}`} onClick={(event) => selectPhoto(photo, event.currentTarget)}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={photo.src} alt="" loading="lazy" />
+                {TILE_KEYWORDS[index] && <span className="nb-keyword lbl" aria-hidden="true">{TILE_KEYWORDS[index]}</span>}
               </button>
             ))}
           </div>
@@ -272,13 +220,8 @@ export function Nearby() {
             onClick={(event) => selectPhoto(FEATURE, event.currentTarget)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={FEATURE_IMAGE} alt="" loading="lazy" />
+            <span className="nb-keyword lbl" aria-hidden="true">{FEATURE_KEYWORD}</span>
           </button>
-
-          <div className="nb-keywords" aria-label="Jutaku gallery highlights">
-            {KEYWORDS.map((keyword) => (
-              <span className={`nb-keyword nb-keyword-${keyword.position} lbl`} key={keyword.position}>{keyword.text}</span>
-            ))}
-          </div>
 
           <div className="nb-next" aria-hidden="true">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -294,10 +237,6 @@ export function Nearby() {
         <h2 className="nb-marquee disp" aria-label="life built around you.">
           <span aria-hidden="true">life built around you.&nbsp; · &nbsp;life built around you.&nbsp; · &nbsp;life built around you.</span>
         </h2>
-      </div>
-
-      <div className="nb-keywords-reduced" aria-label="Jutaku gallery highlights">
-        {KEYWORDS.map((keyword) => <span key={keyword.position}>{keyword.text}</span>)}
       </div>
 
       <ul className="nb-facts" aria-label="Nearby places">

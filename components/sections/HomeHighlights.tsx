@@ -4,16 +4,18 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 
+export const PROJECT_HIGHLIGHT = {
+  label: "01 / The project",
+  title: "Own 500 sq. ft. Experience 50,000+ sq. ft.",
+  body: "100X Lifestyle. First-of-its-kind in India.",
+  action: "Explore JUTAKU",
+  href: "#project",
+  image: "/images/homepage-master.webp",
+  alt: "Jutaku tower and shared spaces at dusk",
+} as const;
+
 const SLIDES = [
-  {
-    label: "01 / The project",
-    title: "Own 500 sq. ft. Experience 50,000+ sq. ft.",
-    body: "100X Lifestyle. First-of-its-kind in India.",
-    action: "Explore JUTAKU",
-    href: "#project",
-    image: "/images/homepage-master.webp",
-    alt: "Jutaku tower and shared spaces at dusk",
-  },
+  PROJECT_HIGHLIGHT,
   {
     label: "02 / From the blog",
     title: "The Space Challenge: Finding Better Ways to Live in Growing Cities",
