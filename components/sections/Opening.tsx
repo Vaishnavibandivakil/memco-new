@@ -163,6 +163,7 @@ function Reasons() {
     if (reduced) return;
     const q = gsap.utils.selector(root);
     gsap.fromTo(q(".dome-arc text"), { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1.6, ease: "power3.out", scrollTrigger: { trigger: root.current, start: "top 80%", once: true } });
+    gsap.fromTo(q(".dome-arc textPath"), { attr: { startOffset: "64%" } }, { attr: { startOffset: "36%" }, ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "top -70%", scrub: 1.2 } });
     gsap.fromTo(q(".rs-line"), { scaleY: 0 }, { scaleY: 1, duration: 1.4, ease: "power3.inOut", scrollTrigger: { trigger: q(".rs-line")[0], start: "top 85%", once: true } });
   });
 
