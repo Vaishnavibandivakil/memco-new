@@ -718,7 +718,13 @@ html.panel-open .chrome { opacity: 0 !important; pointer-events: none; }
 .nb-collage { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
 .nb-tile { position: absolute; display: block; overflow: hidden; padding: 0; text-align: left; background: #d8d1c4; pointer-events: none; }
 .nb-tile img { width: 100%; height: 100%; max-width: none; object-fit: cover; transition: transform .55s var(--e-out); }
-.nb-keyword { position: absolute; z-index: 1; left: clamp(7px, 1.2vw, 20px); bottom: clamp(7px, 1.2vw, 20px); max-width: calc(100% - 14px); padding: 5px 7px; background: rgba(255, 255, 255, .92); color: var(--green); font-size: clamp(9px, .8vw, 11px); line-height: 1.2; letter-spacing: .04em; pointer-events: none; }
+.nb-keywords { position: absolute; z-index: 2; inset: 0; pointer-events: none; }
+.nb-keyword { position: absolute; display: block; width: 14%; color: var(--ink); font-size: clamp(11px, 1vw, 16px); font-weight: 500; line-height: 1.25; letter-spacing: .025em; }
+.nb-keyword-lifestyle { left: 9.5%; top: 31.3%; }
+.nb-keyword-shared { left: 21.2%; top: 58%; }
+.nb-keyword-urban { left: 45.05%; top: 58%; width: 18%; }
+.nb-keyword-community { left: 68.9%; top: 58%; }
+.nb-keywords-reduced { display: none; }
 .nb[data-canvas-ready="true"] .nb-tile:hover img, .nb[data-canvas-ready="true"] .nb-feature:hover img { transform: scale(1.035); }
 .nb[data-canvas-ready="true"] .nb-tile, .nb[data-canvas-ready="true"] .nb-feature { pointer-events: auto; cursor: pointer; }
 .nb[data-photo-selected="true"][data-canvas-ready="true"] [data-selected-tile="true"]::after { content: ""; position: absolute; z-index: 2; inset: 0; border: 2px solid var(--paper-2); pointer-events: none; }
@@ -852,6 +858,11 @@ html.panel-open .chrome { opacity: 0 !important; pointer-events: none; }
   .nb-tile-6 { left: 2%; top: 73.5%; width: 38%; height: 18.5%; }
   .nb-tile-7 { left: 42%; top: 73.5%; width: 56%; height: 18.5%; }
   .nb-feature { left: 42%; top: 32.5%; width: 56%; height: 18.5%; }
+  .nb-keyword { width: 38%; font-size: clamp(9px, 2.4vw, 12px); line-height: 1.1; }
+  .nb-keyword-lifestyle { left: 2%; top: 30.7%; }
+  .nb-keyword-shared { left: 2%; top: 51.2%; }
+  .nb-keyword-urban { left: 42%; top: 51.2%; width: 56%; }
+  .nb-keyword-community { left: 2%; top: 92.4%; }
   .nb-marquee { font-size: 18vw; }
   .nb-canvas-hint { bottom: 2.5svh; font-size: 8px; }
   .nb-facts { top: 375svh; height: 130svh; }
@@ -1056,6 +1067,8 @@ html.reduced .hz-track { flex-direction: column; width: 100%; }
 html.reduced .hz-panel { width: 100%; min-height: 100vh; }
 html.reduced .nb { height: auto; margin-bottom: 0; }
 html.reduced .nb-stage { position: relative; }
+html.reduced .nb-keywords { display: none; }
+html.reduced .nb-keywords-reduced { display: flex; flex-wrap: wrap; gap: 10px 22px; padding: 20px var(--side); color: var(--ink); background: var(--paper-2); font-size: 12px; line-height: 1.4; }
 html.reduced .nb-gallery { left: 0; top: 0; width: 100%; height: 100%; }
 html.reduced .nb-tile-1 { left: 0; top: -3%; width: 30.5%; height: 51%; }
 html.reduced .nb-tile-2 { left: 0; top: 50%; width: 30.5%; height: 54%; }
@@ -2089,7 +2102,7 @@ body:has(.blog-article) .chrome { display: none; }
 .hh-controls button { display: flex; align-items: center; gap: 8px; min-width: 100px; padding: 8px 0; color: #7b8980; font-size: 11px; font-weight: 650; }
 .hh-controls button.is-active { color: var(--green); }
 .hh-controls i { display: block; flex: 1; height: 2px; background: #d0d7d0; }
-.hh-controls button.is-active i { background: var(--signal); }
+.hh-controls button.is-active i { background: var(--green); }
 
 .rs-body { padding-top: clamp(85px, 10vw, 150px); }
 .rs-line { height: clamp(42px, 6vh, 70px); margin: 2vh auto; }

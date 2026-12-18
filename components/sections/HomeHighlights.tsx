@@ -35,13 +35,12 @@ const SLIDES = [
   },
 ] as const;
 
-const SLIDE_MS = 6500;
+const SLIDE_MS = 4500;
 
 export function HomeHighlights() {
   const root = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
   const [visible, setVisible] = useState(false);
-  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     const element = root.current;
@@ -52,18 +51,18 @@ export function HomeHighlights() {
   }, []);
 
   useEffect(() => {
-    if (!visible || paused) return;
+    if (!visible) return;
     const timer = window.setInterval(() => {
       if (!document.hidden && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         setActive((current) => (current + 1) % SLIDES.length);
       }
     }, SLIDE_MS);
     return () => window.clearInterval(timer);
-  }, [visible, paused]);
+  }, [active, visible]);
 
   const slide = SLIDES[active];
   return (
-    <section className="hh" ref={root} data-tone="light" aria-label="Jutaku highlights" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false); }}>
+    <section className="hh" ref={root} data-tone="light" aria-label="Jutaku highlights">
       <div className="hh-inner">
         <div className="hh-copy" key={active}>
           <p className="lbl hh-label">{slide.label}</p>

@@ -4,15 +4,21 @@ import { gsap, useScene } from "@/lib/motion";
 
 const FEATURE_IMAGE = "/images/tower-hero.webp";
 const COLLAGE = [
-  { src: "/images/sports-turf.webp", label: "Sports turf", keyword: "100X Lifestyle" },
-  { src: "/images/clubhouse-exterior.webp", label: "Clubhouse exterior", keyword: "Shared Spaces" },
+  { src: "/images/sports-turf.webp", label: "Sports turf" },
+  { src: "/images/clubhouse-exterior.webp", label: "Clubhouse exterior" },
   { src: "/images/collage-restaurant.webp", label: "Restaurant" },
   { src: "/images/collage-creative-tech.webp", label: "Creative tech room" },
   { src: "/images/squash-court.webp", label: "Squash court" },
-  { src: "/images/experience-centre-new.webp", label: "Experience centre", keyword: "Community Living" },
+  { src: "/images/experience-centre-new.webp", label: "Experience centre" },
   { src: "/images/collage-barbeque.webp", label: "Rooftop barbeque" },
 ];
-const FEATURE = { src: FEATURE_IMAGE, label: "MEMCO Skyline tower", keyword: "Single & Twin Urban Units" };
+const FEATURE = { src: FEATURE_IMAGE, label: "MEMCO Skyline tower" };
+const KEYWORDS = [
+  { text: "100X Lifestyle", position: "lifestyle" },
+  { text: "Shared Spaces", position: "shared" },
+  { text: "Single & Twin Urban Units", position: "urban" },
+  { text: "Community Living", position: "community" },
+] as const;
 type Photo = (typeof COLLAGE)[number];
 const FACTS = [
   { value: "4", label: "Metro stations", range: "Within 4 km", note: "Singasandra, Hosa Road, Kudlu Gate and Beratena Agrahara." },
@@ -66,6 +72,7 @@ export function Nearby() {
     const next = q(".nb-next")[0];
     const shade = q(".nb-shade")[0];
     const gallery = q(".nb-gallery")[0];
+    const keywords = q(".nb-keywords")[0];
     const tiles = q(".nb-tile");
     const hint = q(".nb-canvas-hint")[0];
     const marquee = q(".nb-marquee")[0];
@@ -146,8 +153,10 @@ export function Nearby() {
     });
     scene.current = timeline;
     const mosaicRects = mobile ? mobileMosaicRects : desktopMosaicRects;
-    tiles.forEach((tile, index) => timeline.to(tile, { ...mosaicRects[index], duration: 0.45, ease: "power1.inOut" }, 0));
-    timeline.to(feature, { ...mosaicFeatureRect, duration: 0.45, ease: "power1.inOut" }, 0);
+    // Clear the captions before the photos move into the white space.
+    timeline.to(keywords, { autoAlpha: 0, duration: 0.06, ease: "none" }, 0);
+    tiles.forEach((tile, index) => timeline.to(tile, { ...mosaicRects[index], duration: 0.39, ease: "power1.inOut" }, 0.06));
+    timeline.to(feature, { ...mosaicFeatureRect, duration: 0.39, ease: "power1.inOut" }, 0.06);
     timeline
       .to(hint, { autoAlpha: 1, duration: 0.07, ease: "none" }, 0.44)
       .to(hint, { autoAlpha: 0, duration: 0.08, ease: "none" }, 0.78)
@@ -199,7 +208,6 @@ export function Nearby() {
                 aria-label={`Explore ${photo.label}`} onClick={(event) => selectPhoto(photo, event.currentTarget)}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={photo.src} alt="" loading="lazy" />
-                {"keyword" in photo && <span className="nb-keyword lbl">{photo.keyword}</span>}
               </button>
             ))}
           </div>
@@ -211,8 +219,13 @@ export function Nearby() {
             onClick={(event) => selectPhoto(FEATURE, event.currentTarget)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={FEATURE_IMAGE} alt="" loading="lazy" />
-            <span className="nb-keyword lbl">{FEATURE.keyword}</span>
           </button>
+
+          <div className="nb-keywords" aria-label="Jutaku gallery highlights">
+            {KEYWORDS.map((keyword) => (
+              <span className={`nb-keyword nb-keyword-${keyword.position} lbl`} key={keyword.position}>{keyword.text}</span>
+            ))}
+          </div>
 
           <div className="nb-next" aria-hidden="true">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -228,6 +241,10 @@ export function Nearby() {
         <h2 className="nb-marquee disp" aria-label="life built around you.">
           <span aria-hidden="true">life built around you.&nbsp; · &nbsp;life built around you.&nbsp; · &nbsp;life built around you.</span>
         </h2>
+      </div>
+
+      <div className="nb-keywords-reduced" aria-label="Jutaku gallery highlights">
+        {KEYWORDS.map((keyword) => <span key={keyword.position}>{keyword.text}</span>)}
       </div>
 
       <ul className="nb-facts" aria-label="Nearby places">
