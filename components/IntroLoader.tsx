@@ -98,9 +98,9 @@ export function IntroLoader() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="intro-loader-previous" src={FRAMES[Math.max(0, frame - 1)]} alt="" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img key={frame} className="intro-loader-current" src={FRAMES[frame]} alt="" fetchPriority="high" />
+        <img key={`photo-${frame}`} className="intro-loader-current" src={FRAMES[frame]} alt="" fetchPriority="high" />
+        <span className="intro-loader-keyword" key={`keyword-${Math.min(3, Math.floor(frame / 3))}`}>{KEYWORDS[Math.min(3, Math.floor(frame / 3))]}</span>
       </div>
-      <span className="intro-loader-keyword" key={Math.min(3, Math.floor(frame / 3))} aria-hidden="true">{KEYWORDS[Math.min(3, Math.floor(frame / 3))]}</span>
       <span className="intro-loader-count" aria-hidden="true">{Math.round(((frame + 1) / FRAMES.length) * 100)}%</span>
       <button className="intro-loader-skip" type="button" onClick={() => skipRef.current()}>Skip intro</button>
     </div>
