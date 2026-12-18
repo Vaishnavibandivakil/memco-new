@@ -2167,11 +2167,11 @@ body:has(.blog-article) .chrome { display: none; }
 .cr-disclosure { grid-column: 1; display: grid; grid-template-columns: minmax(0, 1fr) clamp(82px, 9vw, 112px); align-items: center; gap: clamp(15px, 2vw, 28px); max-width: 850px; margin-top: 22px; }
 .cr-fine { grid-column: auto; margin: 0; font-size: clamp(12px, .95vw, 15px); line-height: 1.7; }
 .cr-visual { position: relative; grid-column: 2; grid-row: 1 / 5; justify-self: center; width: 100%; max-width: 340px; }
-.cr-deco { position: static; display: block; width: 100%; aspect-ratio: 3 / 4; border-radius: 48% 48% 4px 4px; object-fit: cover; }
+.cr-deco { position: static; display: block; width: 100%; aspect-ratio: 3 / 4; border-radius: 6px; object-fit: cover; }
 .cr-stamp { position: static; grid-column: 2; justify-self: start; width: 100%; max-width: 112px; filter: none; }
 .cr-actions { grid-column: 1; margin-top: 24px; }
 .chs { padding-top: calc(3vh + 16vw + clamp(28px, 2vw, 48px)); }
-.chs-deco { top: 3vh; }
+.chs-deco { top: 3vh; border-radius: 6px; }
 .chs .split { align-items: center; }
 
 @media (min-width: 761px) and (max-width: 1100px) {

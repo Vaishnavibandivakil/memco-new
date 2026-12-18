@@ -8,6 +8,8 @@ import { HIGHLIGHT_SLIDES, HIGHLIGHT_SLIDE_MS } from "@/components/sections/Home
 import Link from "next/link";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 
+const HERO_HIGHLIGHTS = HIGHLIGHT_SLIDES.slice(0, 2);
+
 /* The landing page opens directly on the existing, scroll-led tower scene. */
 export function Opening() {
   const root = useRef<HTMLElement>(null);
@@ -19,13 +21,13 @@ export function Opening() {
   useEffect(() => {
     const timer = window.setInterval(() => {
       if (!document.hidden && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        setActiveHighlight((current) => (current + 1) % HIGHLIGHT_SLIDES.length);
+        setActiveHighlight((current) => (current + 1) % HERO_HIGHLIGHTS.length);
       }
     }, HIGHLIGHT_SLIDE_MS);
     return () => window.clearInterval(timer);
   }, []);
 
-  const highlight = HIGHLIGHT_SLIDES[activeHighlight];
+  const highlight = HERO_HIGHLIGHTS[activeHighlight];
 
   useScene(root, () => {
     const q = gsap.utils.selector(root);
@@ -89,7 +91,7 @@ export function Opening() {
               <Link href={highlight.href}>{highlight.action} <ArrowUpRight size={17} aria-hidden="true" /></Link>
             </div>
             <div className="op-project-card-controls" role="group" aria-label="Select hero highlight">
-              {HIGHLIGHT_SLIDES.map((item, index) => (
+              {HERO_HIGHLIGHTS.map((item, index) => (
                 <button key={item.label} type="button" aria-label={item.label} aria-pressed={activeHighlight === index} className={activeHighlight === index ? "is-active" : ""} onClick={() => setActiveHighlight(index)}>
                   <span>{String(index + 1).padStart(2, "0")}</span><i />
                 </button>
