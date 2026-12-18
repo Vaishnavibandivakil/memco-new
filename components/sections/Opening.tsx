@@ -4,11 +4,7 @@ import { Chars } from "@/components/Chars";
 import { gsap, ScrollTrigger, useScene, charsIn } from "@/lib/motion";
 import { HOTSPOTS, REASONS } from "@/lib/content";
 import { openHomes } from "@/components/sections/Homes";
-import { HIGHLIGHT_SLIDES, HIGHLIGHT_SLIDE_MS } from "@/components/sections/HomeHighlights";
-import Link from "next/link";
-import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
-
-const HERO_HIGHLIGHTS = HIGHLIGHT_SLIDES.slice(0, 2);
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 /* The landing page opens directly on the existing, scroll-led tower scene. */
 export function Opening() {
@@ -16,18 +12,6 @@ export function Opening() {
   const pointerType = useRef<string | null>(null);
   const [spot, setSpot] = useState<string | null>(null);
   const [spotsOn, setSpotsOn] = useState(false);
-  const [activeHighlight, setActiveHighlight] = useState(0);
-
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      if (!document.hidden && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        setActiveHighlight((current) => (current + 1) % HERO_HIGHLIGHTS.length);
-      }
-    }, HIGHLIGHT_SLIDE_MS);
-    return () => window.clearInterval(timer);
-  }, []);
-
-  const highlight = HERO_HIGHLIGHTS[activeHighlight];
 
   useScene(root, () => {
     const q = gsap.utils.selector(root);
@@ -35,7 +19,6 @@ export function Opening() {
     gsap.fromTo(q(".op-media"), { scale: 1.06 }, { scale: 1, ease: "none", immediateRender: false, scrollTrigger: { trigger: root.current, start: "top top", end: "bottom bottom", scrub: 1.2 } });
     /* the title drifts a touch faster than the page as it leaves */
     gsap.to(q(".op-titlewrap"), { yPercent: -18, ease: "none", scrollTrigger: { trigger: root.current, start: "top top", end: "+=100%", scrub: true } });
-    gsap.to(q(".op-project-card"), { autoAlpha: 0, y: -20, ease: "none", scrollTrigger: { trigger: root.current, start: "top top", end: () => `+=${window.innerHeight * .55}`, scrub: true } });
     /* hotspots live between "title gone" and "dome arriving" */
     ScrollTrigger.create({ start: () => window.innerHeight * 0.55, end: () => window.innerHeight * 2.15, onToggle: (s) => setSpotsOn(s.isActive) });
 
@@ -82,22 +65,6 @@ export function Opening() {
             <svg viewBox="0 0 100 100" aria-hidden><circle cx="50" cy="50" r="48" /></svg>
             <span className="lbl">View available<br />homes</span>
           </button>
-          <aside className="op-project-card" aria-label="Jutaku highlights" data-highlight={activeHighlight}>
-            <div className="op-project-card-content" key={highlight.label}>
-              <p className="lbl">{highlight.label}</p>
-              <h2>{highlight.title}</h2>
-              <p className="op-project-card-body">{highlight.body}</p>
-              {"note" in highlight && <p className="op-project-card-note">{highlight.note}</p>}
-              <Link href={highlight.href}>{highlight.action} <ArrowUpRight size={17} aria-hidden="true" /></Link>
-            </div>
-            <div className="op-project-card-controls" role="group" aria-label="Select hero highlight">
-              {HERO_HIGHLIGHTS.map((item, index) => (
-                <button key={item.label} type="button" aria-label={item.label} aria-pressed={activeHighlight === index} className={activeHighlight === index ? "is-active" : ""} onClick={() => setActiveHighlight(index)}>
-                  <span>{String(index + 1).padStart(2, "0")}</span><i />
-                </button>
-              ))}
-            </div>
-          </aside>
         </div>
 
         {/* scrolls with the page, above the sticky photo */}
