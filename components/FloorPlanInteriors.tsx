@@ -5,8 +5,8 @@ const INTERIORS = [
     label: "Living",
   },
   {
-    image: "/images/interior-kitchen-new.jpg",
-    alt: "Light-filled kitchen with warm wood cabinetry",
+    image: "/images/interior-kitchen-gallery.png",
+    alt: "Kitchen with green tile, refrigerator and washing machine",
     label: "Kitchen",
   },
   {
