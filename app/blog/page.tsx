@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { BLOG_STORIES } from "@/lib/blog";
+import { BLOG_STORIES, formatBlogDate } from "@/lib/blog";
 import { SubpageHeader } from "@/components/SubpageHeader";
 
 export const metadata: Metadata = {
@@ -26,6 +26,7 @@ export default function BlogPage() {
                 </div>
                 <div className="blog-page-topic-copy">
                   <p className="lbl">{String(index + 1).padStart(2, "0")} / {story.category}</p>
+                  <time className="blog-page-topic-date lbl" dateTime={story.publishedAt}>Published {formatBlogDate(story.publishedAt)}</time>
                   <h2>{story.title}</h2>
                   <p>{story.summary}</p>
                 </div>

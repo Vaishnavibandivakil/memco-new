@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { BLOG_STORIES } from "@/lib/blog";
+import { BLOG_STORIES, formatBlogDate } from "@/lib/blog";
 
 export function BlogPreview() {
   const section = useRef<HTMLElement>(null);
@@ -48,7 +48,10 @@ export function BlogPreview() {
               {BLOG_STORIES.map((story, index) => (
                 <li key={story.slug} data-active={active === index}>
                   <span>{String(index + 1).padStart(2, "0")}</span>
-                  <Link href={`/blog/${story.slug}`}>{story.title}</Link>
+                  <div className="blog-preview-list-copy">
+                    <Link href={`/blog/${story.slug}`}>{story.title}</Link>
+                    <time dateTime={story.publishedAt}>Published {formatBlogDate(story.publishedAt)}</time>
+                  </div>
                   <small>{story.category}</small>
                 </li>
               ))}

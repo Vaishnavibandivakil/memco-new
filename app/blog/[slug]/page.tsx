@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { SubpageHeader } from "@/components/SubpageHeader";
-import { BLOG_STORIES } from "@/lib/blog";
+import { BLOG_STORIES, formatBlogDate } from "@/lib/blog";
 
 type StoryPageProps = { params: Promise<{ slug: string }> };
 
@@ -42,6 +42,7 @@ export default async function StoryPage({ params }: StoryPageProps) {
       <article className="blog-article-main">
         <div className="blog-article-content">
           <p className="blog-article-category lbl">{String(storyIndex + 1).padStart(2, "0")} / {story.category}</p>
+          <time className="blog-article-date lbl" dateTime={story.publishedAt}>Published {formatBlogDate(story.publishedAt)}</time>
           <h1>{story.title}</h1>
           <p className="blog-article-lede">{story.summary}</p>
           <div className="blog-article-body">

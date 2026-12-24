@@ -30,7 +30,7 @@ export function Quote() {
         />
       </div>
       <div className="st-intro">
-        <p>JUTAKU brings together private home ownership and a wider shared lifestyle. With thoughtfully planned spaces for recreation, work, creativity, relaxation and social connection, it reimagines the possibilities of urban living.</p>
+        <p>True engineering is measured not only by what we build, but also by what we choose to preserve. Our tree transplantation initiative reflects MEMCO Skyline’s commitment to responsible development.</p>
         <Link href="#project">Discover JUTAKU <ArrowUpRight size={18} aria-hidden="true" /></Link>
       </div>
       <Split className="st-split" left="OWN 500 SQ.FT." right="EXPERIENCE 50,000 SQ.FT." />

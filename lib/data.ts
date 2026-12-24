@@ -10,11 +10,10 @@ export type Room = {
 
 /* Interior views supplied for the Feeling of Home gallery. */
 export const ROOMS: Room[] = [
-  { slug: "bedroom", index: "01", name: "The Bedroom", title: ["The", "Bedroom"], italic: "A quiet bedroom with the wardrobe close at hand.", photo: "/images/interior-bedroom-wardrobe.jpg", caption: "Bedroom with wardrobe and soft daylight" },
-  { slug: "bedroom-open-plan", index: "02", name: "The Bedroom", title: ["The", "Bedroom"], italic: "Room to rest, work and take in the view.", photo: "/images/interior-bedroom-open-plan.jpg", caption: "Open plan bedroom with desk and window seating" },
-  { slug: "kitchen", index: "03", name: "The Kitchen", title: ["The", "Kitchen"], italic: "A warm, open kitchen with space to gather.", photo: "/images/interior-kitchen-gallery.png", caption: "Kitchen with green tile, refrigerator and washing machine" },
-  { slug: "living", index: "04", name: "The Living", title: ["The", "Living"], italic: "Step inside to a connected living space.", photo: "/images/interior-entry-new.jpg", caption: "Living area connected to the kitchen" },
-  { slug: "bathroom", index: "05", name: "The Bathroom", title: ["The", "Bathroom"], italic: "A calm space with a glass shower and natural finishes.", photo: "/images/interior-bathroom-render.webp", caption: "Illustrative bathroom render with a glass shower and natural finishes" },
+  { slug: "bedroom", index: "01", name: "The Bedroom", title: ["The", "Bedroom"], italic: "Room to rest, work and take in the view.", photo: "/images/interior-bedroom-latest.jpg", caption: "Bedroom with warm wood finishes and natural light" },
+  { slug: "kitchen", index: "02", name: "The Kitchen", title: ["The", "Kitchen"], italic: "A warm, open kitchen with space to gather.", photo: "/images/interior-kitchen-gallery.png", caption: "Kitchen with green tile, refrigerator and washing machine" },
+  { slug: "living", index: "03", name: "The Living", title: ["The", "Living"], italic: "Step inside to a connected living space.", photo: "/images/interior-entry-new.jpg", caption: "Living area connected to the kitchen" },
+  { slug: "bathroom", index: "04", name: "The Bathroom", title: ["The", "Bathroom"], italic: "A calm space with a glass shower and natural finishes.", photo: "/images/interior-bathroom-render.webp", caption: "Illustrative bathroom render with a glass shower and natural finishes" },
 ];
 
 export type Amenity = { id: string; index: string; name: string; desc: string; area?: string; photo: string; detail: string[] };

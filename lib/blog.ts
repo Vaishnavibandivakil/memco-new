@@ -1,6 +1,7 @@
 export type BlogStory = {
   slug: string;
   category: string;
+  publishedAt: string;
   title: string;
   summary: string;
   image: string;
@@ -9,10 +10,15 @@ export type BlogStory = {
   inlineImages: { src: string; alt: string }[];
 };
 
+export function formatBlogDate(date: string) {
+  return new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${date}T00:00:00Z`));
+}
+
 export const BLOG_STORIES: BlogStory[] = [
   {
     slug: "right-sized-living",
     category: "The home",
+    publishedAt: "2026-12-22",
     title: "The Space Challenge: Finding Better Ways to Live in Growing Cities",
     summary: "An Urban Challenge: Finding a Home That Works for Your Life",
     image: "/images/intro/living.webp",
@@ -37,6 +43,7 @@ export const BLOG_STORIES: BlogStory[] = [
   {
     slug: "shared-by-design",
     category: "The community",
+    publishedAt: "2026-11-24",
     title: "More room, shared by design",
     summary: "Music rooms, hosting kitchens and workspaces beyond the front door.",
     image: "/images/intro/creator-studio.webp",
@@ -54,6 +61,7 @@ export const BLOG_STORIES: BlogStory[] = [
   {
     slug: "rooftop-life",
     category: "The rooftop",
+    publishedAt: "2026-11-24",
     title: "A different view of the everyday",
     summary: "Open-air spaces and a planned pool above the city.",
     image: "/images/rooftop-pool.jpg",
@@ -71,6 +79,7 @@ export const BLOG_STORIES: BlogStory[] = [
   {
     slug: "connected-location",
     category: "The neighbourhood",
+    publishedAt: "2026-11-24",
     title: "Between Begur Road and Hosa Road",
     summary: "A closer look at the connections around Jutaku.",
     image: "/images/jutaku-exterior-hero.webp",
@@ -88,6 +97,7 @@ export const BLOG_STORIES: BlogStory[] = [
   {
     slug: "experience-centre",
     category: "The experience",
+    publishedAt: "2026-11-24",
     title: "Step inside the Experience Centre",
     summary: "See the spaces and ideas behind Jutaku in person.",
     image: "/images/experience-centre-new.webp",
